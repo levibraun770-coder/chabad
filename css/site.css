@@ -898,3 +898,12 @@ body.home .hp-row .sneak_peek .widget_content h6 a {font-family:var(--bo-serif)!
   body.cco_body .cob-native .cob-shell a.cob-button {padding:13px 12px!important}
   body.cco_body #header #header_branding .site_title {font-size:clamp(14px,4vw,17px)!important}
 }
+
+/* Keep the ILS/EUR link visible on the first step of the mobile donation form. */
+@media (max-width: 1000px) {
+  #donate-wrapper #donate.screen-1 .intro-wrapper p.description:has(a[href="https://www.charitouch.com/associations/friends-of-chabad-of-bologna-inc"]) {
+    display: block !important;
+    text-align: center;
+    margin: 12px 0;
+  }
+}
