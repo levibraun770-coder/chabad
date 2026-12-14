@@ -909,6 +909,8 @@ body.home .hp-row .sneak_peek .widget_content h6 a {font-family:var(--bo-serif)!
 }
 
 /* Seasonal links in ChabadOne's global and local menus only. */
+#header .menu_child:has(a[data-aid="7289685"]):not(:has(a:not(:is([data-aid="7289685"],[data-aid="7489168"],[data-aid="7528233"])))),
+#header .co_menu_item a.child_item.default[data-menu-level="3"]:is([data-aid="7289685"],[data-aid="7489168"],[data-aid="7528233"]),
 a.child_item[data-menu-level="3"]:is([data-aid="7289685"],[data-aid="7489168"],[data-aid="7528233"]),
 .item_sub > a:is([data-aid="7289685"],[data-aid="7489168"],[data-aid="7528233"]),
 .item_sub:has(> a:is([data-aid="7289685"],[data-aid="7489168"],[data-aid="7528233"])) {
