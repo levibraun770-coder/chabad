@@ -744,3 +744,157 @@ html.cob-donate-form #BodyContainer h1 {
     line-height: 1.12 !important;
     letter-spacing: -.3px !important;
 }
+
+
+/* Bologna | Shared Shabbat styling for native pages and site chrome */
+body.cco_body {
+  --bo-ink:#212e43;
+  --bo-muted:#434c59;
+  --bo-cream:#faf6ee;
+  --bo-wine:#83293d;
+  --bo-rule:#e8dbcc;
+  --bo-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+}
+body.cco_body .cob-page.cob-native:not(.cob-shabbat) {
+  --cream:var(--bo-cream);
+  --wine:var(--bo-wine);
+  --wine2:#702238;
+  --ink:var(--bo-ink);
+  --muted:var(--bo-muted);
+  --line:var(--bo-rule);
+  background:var(--bo-cream)!important;
+  padding:28px clamp(18px,5vw,68px) 42px!important;
+  line-height:1.55!important;
+}
+body.cco_body .cob-native .cob-shell .cob-hero {
+  padding:6px 2px 4px!important;
+  margin:0 0 22px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--bo-ink)!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  overflow:visible!important;
+}
+body.cco_body .cob-native .cob-shell .cob-hero::after {display:none!important}
+body.cco_body .cob-native .cob-shell .cob-hero h1,
+html body.cco_body #donate #js-donate-form .intro-wrapper h1 {
+  font:700 clamp(34px,4.4vw,46px)/1.14 var(--bo-serif)!important;
+  letter-spacing:-.7px!important;
+  color:var(--bo-ink)!important;
+  text-shadow:none!important;
+  overflow-wrap:anywhere;
+}
+body.cco_body .cob-native .cob-hero .cob-kicker {
+  color:var(--bo-wine)!important;
+  font-size:11px!important;
+  letter-spacing:1.65px!important;
+}
+body.cco_body .cob-native .cob-hero .cob-lead {
+  color:var(--bo-muted)!important;
+  font-size:clamp(16px,1.4vw,18px)!important;
+  line-height:1.55!important;
+  max-width:74ch!important;
+  margin:12px 0 0!important;
+}
+body.cco_body .cob-native .cob-shell :is(.cob-grid,.cob-meal-grid,.cob-upcoming-grid) {
+  gap:18px!important;
+}
+body.cco_body .cob-native .cob-shell :is(.cob-card,.cob-section,.cob-meal-card,.cob-upcoming-card,.cob-order-summary) {
+  border:1px solid var(--bo-rule)!important;
+  border-radius:20px!important;
+  box-shadow:none!important;
+  min-width:0!important;
+  overflow-wrap:anywhere;
+}
+body.cco_body .cob-native .cob-shell :is(.cob-card,.cob-section,.cob-meal-card) {
+  background:white!important;
+  color:var(--bo-ink)!important;
+  padding:24px!important;
+}
+body.cco_body .cob-native .cob-shell :is(.cob-card,.cob-section,.cob-meal-card,.cob-order-summary) :is(h2,h3),
+body.cco_body .cob-native .cob-shell :is(.cob-year-title,.cob-upcoming-title) {
+  font-family:var(--bo-serif)!important;
+  font-weight:700!important;
+  letter-spacing:-.45px!important;
+  line-height:1.2!important;
+  color:var(--bo-ink)!important;
+}
+body.cco_body .cob-native .cob-shell :is(.cob-card,.cob-section,.cob-meal-card) h2 {font-size:clamp(25px,2.4vw,29px)!important}
+body.cco_body .cob-native .cob-shell .cob-card h3 {font-size:24px!important}
+body.cco_body .cob-native .cob-shell :is(.cob-note,.cob-order-summary) {background:#fcf2e7!important}
+body.cco_body .cob-native .cob-shell .cob-card p {color:var(--bo-muted)!important;line-height:1.55!important}
+body.cco_body .cob-native .cob-shell .cob-meal-label {color:var(--bo-wine)!important}
+body.cco_body .cob-native .cob-shell a.cob-button,
+body.home .hp-row a.readMore {
+  background:var(--bo-wine)!important;
+  color:white!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+}
+body.cco_body .cob-native .cob-shell a.cob-button {
+  padding:13px 17px!important;
+  max-width:100%!important;
+  line-height:1.4!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+}
+body.cco_body .cob-native .cob-shell a.cob-button:hover,
+body.home .hp-row a.readMore:hover {background:#692035!important}
+body.cco_body .cob-native .cob-shell a.cob-card:hover {border-color:#b57179!important;transform:none!important}
+body.cco_body .cob-native .cob-shell a:focus-visible,
+body.home .hp-row a:focus-visible {outline:3px solid #e48a36!important;outline-offset:3px!important}
+
+body.cco_body #header #header_branding .site_title,
+body.cco_body #cob-student-header .portal-title,
+body.cco_body #footer .footer_family_text .footer_title {
+  font-family:var(--bo-serif)!important;
+  font-weight:700!important;
+  letter-spacing:-.25px!important;
+}
+body.cco_body:not(.home) #header #header_branding .site_title {color:var(--bo-wine)!important}
+body.cco_body #header .co_menu_item a.parent {font-weight:600!important}
+body.cco_body #header .co_menu_item a.parent:focus-visible {outline:2px solid #ed922f;outline-offset:3px}
+body.cco_body #footer {background-color:#602033!important;border-top:3px solid #e89a52!important}
+body.cco_body #footer :is(.footer_family_text,.footer_text,.footer_inner_container,.footer_inner_container a) {color:#fff4e7!important}
+body.cco_body #cob-student-portal,
+body.cco_body #cob-student-portal iframe {background-color:var(--bo-cream)!important}
+body.cco_body #cob-student-header {box-shadow:0 1px 0 #e8dbcc!important}
+body.cco_body #donate-wrapper #donate {background-color:rgba(250,246,238,.97)!important}
+body.cco_body #donate #js-donate-form {background-color:white!important;border-radius:20px!important;box-shadow:0 0 0 1px var(--bo-rule)!important}
+body.cco_body #donate #js-donate-form .js-amounts-button {border-radius:11px!important}
+
+body.home .hp-row:has(.message),
+body.home .hp-row:has(.sneak-peek-container) {background-color:var(--bo-cream)!important}
+body.home .hp-row .message .widget_header h5,
+body.home .hp-row .sneak-peek-container h5,
+body.home .hp-row .icon .widget_header h5,
+body.home .hp-row .slider big {
+  font-family:var(--bo-serif)!important;
+  font-weight:700!important;
+  letter-spacing:-.5px!important;
+}
+body.home .hp-row .message .widget_header h5 {color:var(--bo-ink)!important}
+body.home .hp-row .message .message_format .bottom_padding {color:var(--bo-muted)!important;line-height:1.6!important}
+body.home .hp-row .sneak_peek .widget_content,
+body.home .hp-row .sneak_peek .thumbnail,
+body.home .hp-row .sneak_peek .thumbnail img,
+body.home .hp-row .sneak_peek .thumbnail span {border-radius:20px!important}
+body.home .hp-row .sneak_peek .widget_content h6 a {font-family:var(--bo-serif)!important;letter-spacing:0!important}
+@media (max-width:900px) {
+  body.cco_body .cob-native .cob-shell .cob-grid.cob-grid-3 {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:700px) {
+  body.cco_body .cob-page.cob-native:not(.cob-shabbat) {padding:18px 15px 30px!important}
+  body.cco_body .cob-native .cob-shell .cob-grid,
+  body.cco_body .cob-native .cob-shell .cob-grid.cob-grid-3,
+  body.cco_body .cob-native .cob-shell :is(.cob-meal-grid,.cob-upcoming-grid) {grid-template-columns:minmax(0,1fr)!important;gap:15px!important}
+  body.cco_body .cob-native .cob-shell :is(.cob-card,.cob-section,.cob-meal-card,.cob-order-summary) {padding:20px 18px!important}
+  body.cco_body .cob-native .cob-shell .cob-hero {margin-bottom:16px!important}
+  body.cco_body .cob-native .cob-shell a.cob-button {padding:13px 12px!important}
+  body.cco_body #header #header_branding .site_title {font-size:clamp(14px,4vw,17px)!important}
+}
