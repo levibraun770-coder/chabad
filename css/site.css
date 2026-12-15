@@ -1005,3 +1005,15 @@ html body.cco_body .bh.mobile-only.align_right {
 #header #header_container > .clearfix.links::after {
   content: "" !important;
 }
+
+/* Sites 6 draws the gray BH badge on the outer wrapper at tablet and phone widths. */
+@media (max-width: 1024px) {
+  body.cco_body #BodyContainer > .body_wrapper::before {
+    content: none !important;
+    display: none !important;
+  }
+}
+body.cco_body.dir_rtl #header_container::before {
+  content: none !important;
+  display: none !important;
+}
