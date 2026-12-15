@@ -1000,3 +1000,8 @@ html body.cco_body #BodyContainer .bh.mobile-only,
 html body.cco_body .bh.mobile-only.align_right {
   display: none !important;
 }
+
+/* ChabadOne also generates a BH label beside the header search icon. */
+#header #header_container > .clearfix.links::after {
+  content: "" !important;
+}
