@@ -67,10 +67,12 @@ body:has(form[data-cb-form]) #BodyContainer .bh.mobile-only{display:none!importa
 /* Approved Gan Yisroel visual reference: two native, accessible controls.
    The production mapping must be verified separately for each form. This
    component does not write or synthesize the original phone fields. */
-#BodyContainer form[data-cb-form] .cb-phone-pair{display:grid!important;grid-template-columns: minmax(0,39fr) minmax(0,57fr);gap:12px!important;width:100%!important}
-#BodyContainer form[data-cb-form] .cb-phone-pair .cb-control-group{min-width:0!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair{display:grid!important;grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;column-gap:6px!important;row-gap:0!important;align-items:end!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair .cb-control-group{min-width:0!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 #BodyContainer form[data-cb-form] .cb-phone-pair label{display:block;color:var(--cb-ink)!important;font:600 16px/1.45 var(--cb-font)!important;margin:0 0 7px!important}
 #BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date){box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:var(--cb-control-height)!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;padding:8px 11px!important;background:var(--cb-paper)!important;color:var(--cb-ink)!important;box-shadow:var(--cb-control-shadow)!important;font:400 16px/1.4 Arial,sans-serif!important}
 #BodyContainer form[data-cb-form] .cb-native-date{box-shadow:none!important}
 #BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date):focus-visible{outline:2px solid var(--cb-wine)!important;outline-offset:2px!important}
-@media(max-width:350px){#BodyContainer form[data-cb-form] .cb-phone-pair{gap:9px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}}
+#BodyContainer form[data-cb-form] .cb-phone-pair :is(select,input){display:block!important;height:44px!important;margin:0!important}
+@media(max-width:350px){#BodyContainer form[data-cb-form] .cb-phone-pair{column-gap:5px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important}#BodyContainer form[data-cb-form] .cb-phone-pair label{font-size:14px!important}}
+/* Keep both controls adjacent and aligned even if a label wraps; no stacking on mobile. */
