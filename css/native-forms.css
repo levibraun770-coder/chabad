@@ -1,7 +1,7 @@
-/* Chabad of Bologna | shared native form design | v1 review draft
+/* Chabad of Bologna | shared native form design | v2 Gan Yisroel reference draft
    Activated only on explicitly registered native forms. Do not attach this
    stylesheet to a live ChabadOne header before user approval and preview. */
-#BodyContainer:has(form[data-cb-form]){background:#faf7f1!important;--cb-wine:#81293e;--cb-ink:#193e46;--cb-line:#e4dcd2;--cb-paper:#fffdfa;--cb-text:#282c31;--cb-font:Muli,Arial,sans-serif}
+#BodyContainer:has(form[data-cb-form]){background:#faf7f1!important;--cb-wine:#81293e;--cb-ink:#173b45;--cb-line:#dfd0c0;--cb-paper:#fffdf9;--cb-text:#333333;--cb-control-radius:12px;--cb-control-height:44px;--cb-control-shadow:inset 0 1px 2px #eee;--cb-font:Muli,Arial,sans-serif}
 #BodyContainer:has(form[data-cb-form]) :is(.body_wrapper,#co_content_container,.article-header){background:transparent!important}
 #BodyContainer:has(form[data-cb-form]) .article-header{width:100%!important;max-width:840px!important;margin:0 auto!important;text-align:left!important;padding:24px 0 15px!important;border:0!important;box-sizing:border-box}
 #BodyContainer:has(form[data-cb-form]) .breadcrumbs{margin:0 0 12px!important;padding:0!important;text-align:left!important}
@@ -17,12 +17,12 @@
 #BodyContainer form[data-cb-form] [data-cb-row] :is(.form-label-left,.form-label-left>label:first-child){font:700 15px/1.4 var(--cb-font)!important;color:var(--cb-text)!important;margin:0!important;padding:0!important}
 #BodyContainer form[data-cb-form] [data-cb-row] .form-required{color:var(--cb-wine)!important}
 #BodyContainer form[data-cb-form] [data-cb-row] :is(.form-input,.form-input-wide){width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}
-#BodyContainer form[data-cb-form] [data-cb-row] :is(.form-textbox,.form-dropdown):not(.form-radio-other-input){min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font:400 16px/1.4 var(--cb-font)!important;border:1px solid #dcd5cc!important;border-radius:9px!important;min-height:47px!important;padding:10px 12px!important;color:var(--cb-text)!important;background:#fff!important}
+#BodyContainer form[data-cb-form] [data-cb-row] :is(.form-textbox,.form-dropdown):not(.form-radio-other-input){min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font:400 16px/1.4 var(--cb-font)!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;min-height:var(--cb-control-height)!important;padding:8px 11px!important;color:var(--cb-ink)!important;background:var(--cb-paper)!important;box-shadow:var(--cb-control-shadow)!important}
 #BodyContainer form[data-cb-form] [data-cb-row] .form-sub-label-container{min-width:0!important}
 #BodyContainer form[data-cb-form] [data-cb-row] .form-sub-label{display:block;font:400 13px/1.5 var(--cb-font)!important;color:#656266!important;white-space:normal!important;margin-top:3px}
 #BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-single-column,#BodyContainer form[data-cb-form] .cb-date-grid{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
 #BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-single-column>.clearfix{display:none!important}
-#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item,#BodyContainer form[data-cb-form] .cb-date{display:flex;align-items:center;gap:10px!important;min-width:0!important;width:100%!important;min-height:47px;box-sizing:border-box!important;border:1px solid #dcd5cc!important;border-radius:9px!important;padding:10px 14px!important;background:#fff!important;color:var(--cb-text)!important;cursor:pointer;margin:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item,#BodyContainer form[data-cb-form] .cb-date{display:flex;align-items:center;gap:10px!important;min-width:0!important;width:100%!important;min-height:47px;box-sizing:border-box!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;padding:10px 14px!important;background:var(--cb-paper)!important;color:var(--cb-text)!important;cursor:pointer;margin:0!important}
 #BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item label{font:500 15px/1.4 var(--cb-font)!important;cursor:pointer}
 #BodyContainer form[data-cb-form] [data-cb-row="choices"] input[type="radio"],#BodyContainer form[data-cb-form] [data-cb-row="checkbox"] input[type="checkbox"]{accent-color:var(--cb-wine)}
 #BodyContainer form[data-cb-form] .cb-date{min-height:56px;font:600 16px/1.4 var(--cb-font)!important;text-transform:none!important;text-align:left!important;letter-spacing:normal!important;box-shadow:none!important}
@@ -63,3 +63,14 @@ body:has(form[data-cb-form]) #BodyContainer .bh.mobile-only{display:none!importa
 #BodyContainer form[data-cb-form] .form-all{padding-inline:10px!important}
 #BodyContainer form[data-cb-form] .cb-date-grid{grid-template-columns:1fr}
 }
+
+/* Approved Gan Yisroel visual reference: two native, accessible controls.
+   The production mapping must be verified separately for each form. This
+   component does not write or synthesize the original phone fields. */
+#BodyContainer form[data-cb-form] .cb-phone-pair{display:grid!important;grid-template-columns: minmax(0,39fr) minmax(0,57fr);gap:12px!important;width:100%!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair .cb-control-group{min-width:0!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair label{display:block;color:var(--cb-ink)!important;font:600 16px/1.45 var(--cb-font)!important;margin:0 0 7px!important}
+#BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date){box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:var(--cb-control-height)!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;padding:8px 11px!important;background:var(--cb-paper)!important;color:var(--cb-ink)!important;box-shadow:var(--cb-control-shadow)!important;font:400 16px/1.4 Arial,sans-serif!important}
+#BodyContainer form[data-cb-form] .cb-native-date{box-shadow:none!important}
+#BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date):focus-visible{outline:2px solid var(--cb-wine)!important;outline-offset:2px!important}
+@media(max-width:350px){#BodyContainer form[data-cb-form] .cb-phone-pair{gap:9px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}}
