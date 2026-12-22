@@ -1,9 +1,9 @@
-/* Native forms | v1 review draft. Registers only explicitly verified forms.
+/* Native forms | v2 Gan Yisroel reference draft. Registers only explicitly verified forms.
    Never intercepts submissions, changes prices, touches card data or adds fields. */
 (function(){
   'use strict';
   var forms=[
-    {id:'7418288',key:'friday-dinner',rows:{id_38:'date',id_45:'choices',id_10:'number',id_37:'section',id_1:'name',id_3:'text',id_5:'phone',id_28:'upload',id_4:'checkbox',id_2:'submit'},date:'input_38'}
+    {id:'7418288',key:'friday-dinner',rows:{id_38:'date',id_45:'choices',id_10:'number',id_37:'section',id_1:'name',id_3:'text',id_5:'phone',id_28:'upload',id_4:'checkbox',id_2:'submit'},date:null}
   ];
   function dateTiles(form,select){
     if(!select || select.tagName!=='SELECT' || select.classList.contains('cb-date-enhanced')) return;
@@ -51,6 +51,8 @@
         if(row)row.setAttribute('data-cb-row',config.rows[id]);
       });
       if(config.date)dateTiles(f,f.querySelector('#'+config.date));
+      var eventSelect=f.querySelector('#input_38');
+      if(config.key==='friday-dinner' && eventSelect && eventSelect.tagName==='SELECT')eventSelect.classList.add('cb-event-date');
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
