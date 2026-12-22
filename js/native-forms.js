@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   var forms=[
-    {id:'7418288',key:'friday-dinner',rows:{id_38:'date',id_45:'choices',id_10:'number',id_37:'section',id_1:'name',id_3:'text',id_5:'phone',id_28:'upload',id_4:'checkbox',id_2:'submit'},date:null}
+    {id:'7418288',key:'friday-dinner',rows:{id_38:'date',id_45:'choices',id_10:'number',id_46:'number',id_48:'number',id_37:'section',id_1:'name',id_3:'text',id_5:'phone',id_20:'name',id_21:'name',id_22:'name',id_16:'name',id_49:'name',id_28:'upload',id_47:'upload',id_4:'checkbox',id_2:'submit'},date:null}
   ];
   function dateTiles(form,select){
     if(!select || select.tagName!=='SELECT' || select.classList.contains('cb-date-enhanced')) return;
