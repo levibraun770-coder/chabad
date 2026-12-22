@@ -1,0 +1,116 @@
+/* Chabad of Bologna | shared native form design | v2 Gan Yisroel reference draft
+   Activated only on explicitly registered native forms. Do not attach this
+   stylesheet to a live ChabadOne header before user approval and preview. */
+#BodyContainer:has(form[data-cb-form]){background:#faf7f1!important;--cb-wine:#81293e;--cb-ink:#173b45;--cb-line:#dfd0c0;--cb-paper:#fffdf9;--cb-text:#333333;--cb-control-radius:12px;--cb-control-height:44px;--cb-control-shadow:inset 0 1px 2px #eee;--cb-font:Muli,Arial,sans-serif}
+#BodyContainer:has(form[data-cb-form]) :is(.body_wrapper,#co_content_container,.article-header){background:transparent!important}
+#BodyContainer:has(form[data-cb-form]) .article-header{width:100%!important;max-width:840px!important;margin:0 auto!important;text-align:left!important;padding:24px 0 15px!important;border:0!important;box-sizing:border-box}
+#BodyContainer:has(form[data-cb-form]) .breadcrumbs{margin:0 0 12px!important;padding:0!important;text-align:left!important}
+#BodyContainer:has(form[data-cb-form]) .breadcrumbs :is(.breadcrumbs__divider,a:first-child){display:none!important}
+#BodyContainer:has(form[data-cb-form]) .breadcrumbs a:last-child{color:var(--cb-wine)!important;font:600 14px/1.5 var(--cb-font)!important;text-decoration:none!important}
+#BodyContainer:has(form[data-cb-form]) .breadcrumbs a:last-child:before{content:"←";margin-right:12px}
+#BodyContainer:has(form[data-cb-form]) h1.article-header__title{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0!important;padding:0!important;color:var(--cb-ink)!important;font:700 clamp(32px,5vw,51px)/1.08 Georgia,serif!important;letter-spacing:-.035em!important;text-align:left!important;text-transform:none!important}
+#BodyContainer form[data-cb-form]{width:100%!important;margin:0 auto 24px!important;font-family:var(--cb-font)!important}
+#BodyContainer form[data-cb-form] .form-all{max-width:840px!important;width:100%!important;margin:auto!important;background:var(--cb-paper)!important;border:1px solid var(--cb-line)!important;border-radius:21px!important;padding:20px 40px!important;box-sizing:border-box!important;box-shadow:0 5px 22px #603c2407}
+#BodyContainer form[data-cb-form] .form-section{margin:0!important;padding:0!important;list-style:none}
+#BodyContainer form[data-cb-form] [data-cb-row]{padding:11px 0!important;gap:8px!important;min-width:0;grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box}
+#BodyContainer form[data-cb-form] [data-cb-row]>.form-label-left{display:block;width:auto!important;text-align:start!important}
+#BodyContainer form[data-cb-form] [data-cb-row] :is(.form-label-left,.form-label-left>label:first-child){font:700 15px/1.4 var(--cb-font)!important;color:var(--cb-text)!important;margin:0!important;padding:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row] .form-required{color:var(--cb-wine)!important}
+#BodyContainer form[data-cb-form] [data-cb-row] :is(.form-input,.form-input-wide){width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}
+#BodyContainer form[data-cb-form] [data-cb-row] :is(.form-textbox,.form-dropdown):not(.form-radio-other-input){min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font:400 16px/1.4 var(--cb-font)!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;min-height:var(--cb-control-height)!important;padding:8px 11px!important;color:var(--cb-ink)!important;background:var(--cb-paper)!important;box-shadow:var(--cb-control-shadow)!important}
+#BodyContainer form[data-cb-form] [data-cb-row] .form-sub-label-container{min-width:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row] .form-sub-label{display:block;font:400 13px/1.5 var(--cb-font)!important;color:#656266!important;white-space:normal!important;margin-top:3px}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-single-column,#BodyContainer form[data-cb-form] .cb-date-grid{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-single-column>.clearfix{display:none!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item,#BodyContainer form[data-cb-form] .cb-date{display:flex;align-items:center;gap:10px!important;min-width:0!important;width:100%!important;min-height:47px;box-sizing:border-box!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;padding:10px 14px!important;background:var(--cb-paper)!important;color:var(--cb-text)!important;cursor:pointer;margin:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item label{font:500 15px/1.4 var(--cb-font)!important;cursor:pointer}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] input[type="radio"],#BodyContainer form[data-cb-form] [data-cb-row="checkbox"] input[type="checkbox"]{accent-color:var(--cb-wine)}
+#BodyContainer form[data-cb-form] .cb-date{min-height:56px;font:600 16px/1.4 var(--cb-font)!important;text-transform:none!important;text-align:left!important;letter-spacing:normal!important;box-shadow:none!important}
+#BodyContainer form[data-cb-form] .cb-date:before{content:"";box-sizing:border-box;flex:0 0 17px;height:17px;border-radius:50%;border:1px solid #baafa5;background:white}
+#BodyContainer form[data-cb-form] .cb-date[aria-pressed=true]:before{background:var(--cb-wine);border-color:var(--cb-wine);box-shadow:inset 0 0 0 3px white}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item:has(input:checked),#BodyContainer form[data-cb-form] .cb-date[aria-pressed=true]{border-color:var(--cb-wine)!important;color:var(--cb-wine)!important;background:#fcf1f1!important}
+#BodyContainer form[data-cb-form] :is([data-cb-row] .form-radio-item:focus-within,.cb-date:focus-visible,[data-cb-row] .form-textbox:focus-visible){outline:2px solid var(--cb-wine)!important;outline-offset:2px}
+#BodyContainer form[data-cb-form] .cb-date-enhanced{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;clip-path:inset(50%);padding:0!important;overflow:hidden!important}
+#BodyContainer form[data-cb-form] .cb-date-enhanced:focus+.cb-date-grid{outline:2px solid var(--cb-wine)}
+#BodyContainer form[data-cb-form] [data-cb-row="section"]{border-top:1px solid var(--cb-line)!important;margin-top:16px!important;padding-top:22px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="section"] .form-header-group{background:none!important;padding:0!important;margin:0 0 7px!important;border:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row="section"] .form-header{font:700 27px/1.2 Georgia,serif!important;color:var(--cb-ink)!important;margin:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row="name"] .form-input,#BodyContainer form[data-cb-form] [data-cb-row="phone"] .dir_ltr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;width:100%!important}
+#BodyContainer form[data-cb-form] [data-cb-row="phone"] .dir_ltr{grid-template-columns:1fr 1fr 2.5fr}
+#BodyContainer form[data-cb-form] :is([data-cb-row="name"],[data-cb-row="phone"]) :is(.form-sub-label-container,input){width:100%!important;max-width:100%!important;min-width:0!important}
+#BodyContainer form[data-cb-form] [data-cb-row="checkbox"] .form-checkbox-item{background:transparent!important;border:0!important;padding:3px 0!important;gap:9px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="checkbox"] .form-checkbox-item label{font:400 14px/1.5 var(--cb-font)!important}
+#BodyContainer form[data-cb-form] [data-cb-row="submit"] .form-submit-button{width:100%!important;max-width:none!important;min-height:51px!important;border:0!important;background:var(--cb-wine)!important;color:white!important;border-radius:10px!important;font:700 16px var(--cb-font)!important;text-transform:none!important;cursor:pointer}
+#BodyContainer form[data-cb-form] [data-cb-row="submit"] .form-submit-button:hover{background:#642032!important}
+body:has(form[data-cb-form]) #BodyContainer .bh.mobile-only{display:none!important}
+/* Friday-specific layout: reuse original approved illustration and category layout. */
+#BodyContainer:has(form[data-cb-form="friday-dinner"]) h1.article-header__title:after {content:"";flex:0 0 30%;max-width:155px;aspect-ratio:175/121;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20175%20121%22%20fill%3D%22none%22%20stroke%3D%22%2381293e%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cdefs%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22M0%2024C-10%2018%201%2011%200%205C8%2016%206%2022%200%2024%22%20fill%3D%22%23ed882d%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M0%2028v-6m-5%2038V28H5v32m-16%200h22q-2%208-8%209v9q7%206%200%2011v9q0%205%2010%207v3h-26v-3q10-2%2010-7v-9q-7-5%200-11v-9q-6-1-8-9z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Cpath%20d%3D%22M-5%2065H5m-8%2013h6m-6%2011h6M-7%20104h14%22%2F%3E%3Cpath%20stroke%3D%22%23e48c36%22%20d%3D%22M-10%2011l-3-3m23%203%203-3M-10%2019l-4%201m24-1%204%201%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M7%20109h160%22%20stroke%3D%22%23d7a07b%22%2F%3E%3Cuse%20href%3D%22%23c%22%20x%3D%2263%22%2F%3E%3Cuse%20href%3D%22%23c%22%20x%3D%22115%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(89%2032.4)%20scale(.7)%22%20stroke-width%3D%222.35%22%2F%3E%3Cpath%20d%3D%22M12%2052h36l-3%2020q-1%2011-13%2013v13q0%205%2011%207v3H17v-3q11-2%2011-7V85Q16%2083%2015%2072z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Cpath%20d%3D%22M14%2060h32M16%2065h28M24%2080h12m-9%2010h6%22%2F%3E%3Cpath%20d%3D%22M92%20101Q89%2088%20104%2086q5-10%2016-6%2010-9%2019%200%2012-4%2017%207%2011%201%2010%2014Z%22%20fill%3D%22%23ffdda5%22%2F%3E%3Cpath%20d%3D%22M104%2086q10-1%2015%2015m1-21q12%204%2017%2021m2-21q10%206%2013%2021m-39-10%209-9m4%2019%209-10m4-8-6%205m15%205%208-6M86%20102h85l-7%207H94z%22%20fill%3D%22%23fff8eb%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;display:block!important;height:auto!important;margin:0!important;position:static!important}
+#BodyContainer form[data-cb-form="friday-dinner"] #cid_45 .form-single-column{grid-template-columns:repeat(4,minmax(0,1fr))}
+#BodyContainer form[data-cb-form="friday-dinner"] #input_38:not(.cb-date-enhanced){width:100%!important}
+@media(max-width:880px){
+#BodyContainer:has(form[data-cb-form]) .article-header{padding:18px 16px!important}
+#BodyContainer:has(form[data-cb-form]) h1.article-header__title{font-size:clamp(29px,9vw,36px)!important}
+#BodyContainer form[data-cb-form]{padding:0 12px!important;box-sizing:border-box}
+#BodyContainer form[data-cb-form] .form-all{padding:12px 16px!important;border-radius:16px!important}
+#BodyContainer form[data-cb-form="friday-dinner"] #cid_45 .form-single-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-single-column,#BodyContainer form[data-cb-form] .cb-date-grid{gap:9px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item,#BodyContainer form[data-cb-form] .cb-date{padding:10px 9px!important;gap:7px!important;font-size:14px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="choices"] .form-radio-item label{font-size:14px!important}
+#BodyContainer form[data-cb-form] [data-cb-row="phone"] .dir_ltr{grid-template-columns:1fr .85fr 1.5fr;gap:7px!important}
+#BodyContainer form[data-cb-form] [data-cb-row] .form-sub-label{font-size:12px!important}
+}
+@media(max-width:365px){
+#BodyContainer form[data-cb-form] .form-all{padding-inline:10px!important}
+#BodyContainer form[data-cb-form] .cb-date-grid{grid-template-columns:1fr}
+}
+
+/* Approved Gan Yisroel visual reference: two native, accessible controls.
+   The production mapping must be verified separately for each form. This
+   component does not write or synthesize the original phone fields. */
+#BodyContainer form[data-cb-form] .cb-phone-pair{display:grid!important;grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;column-gap:6px!important;row-gap:0!important;align-items:end!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair .cb-control-group{min-width:0!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair label{display:block;color:var(--cb-ink)!important;font:600 16px/1.45 var(--cb-font)!important;margin:0 0 7px!important}
+#BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date){box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:var(--cb-control-height)!important;border:1px solid var(--cb-line)!important;border-radius:var(--cb-control-radius)!important;padding:8px 11px!important;background:var(--cb-paper)!important;color:var(--cb-ink)!important;box-shadow:var(--cb-control-shadow)!important;font:400 16px/1.4 Arial,sans-serif!important}
+#BodyContainer form[data-cb-form] .cb-native-date{box-shadow:none!important}
+#BodyContainer form[data-cb-form] :is(.cb-phone-pair select,.cb-phone-pair input,.cb-native-date,.cb-event-date):focus-visible{outline:2px solid var(--cb-wine)!important;outline-offset:2px!important}
+#BodyContainer form[data-cb-form] .cb-phone-pair :is(select,input){display:block!important;height:44px!important;margin:0!important}
+@media(max-width:350px){#BodyContainer form[data-cb-form] .cb-phone-pair{column-gap:5px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important}#BodyContainer form[data-cb-form] .cb-phone-pair label{font-size:14px!important}}
+/* Keep both controls adjacent and aligned even if a label wraps; no stacking on mobile. */
+
+/* Native two-row variant: only when an explicitly registered country and mobile
+   field are actual adjacent native siblings. All other rows retain full width.
+   Native conditions still own display/visibility; no row is forcibly shown.
+   This does not wrap, move, replace or synthesize any original input. */
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"]){
+  display:grid!important;
+  grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+  column-gap:6px!important;
+  row-gap:0!important;
+}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>*{
+  grid-column:1/-1;
+  min-width:0;
+}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>[data-cb-row="phone-country"]{grid-column:1;align-self:end}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>[data-cb-row="phone-mobile"]{grid-column:2;align-self:end}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]){
+  float:none!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:11px 0!important;min-width:0!important;
+}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-label-top,.form-label-left){
+  display:block!important;color:var(--cb-ink)!important;
+  font:600 16px/1.45 var(--cb-font)!important;margin:0 0 7px!important;
+  width:100%!important;min-width:0!important;
+}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-dropdown,.form-textbox){
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:44px!important;min-height:44px!important;margin:0!important;
+  border:1px solid var(--cb-line)!important;border-radius:12px!important;
+  padding:8px 11px!important;background:var(--cb-paper)!important;
+  color:var(--cb-ink)!important;box-shadow:var(--cb-control-shadow)!important;
+  font:400 16px/1.4 Arial,sans-serif!important;
+}
+@media(max-width:350px){
+ #BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"]){column-gap:5px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important}
+ #BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-label-top,.form-label-left){font-size:14px!important}
+}
