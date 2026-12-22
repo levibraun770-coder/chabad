@@ -76,3 +76,41 @@ body:has(form[data-cb-form]) #BodyContainer .bh.mobile-only{display:none!importa
 #BodyContainer form[data-cb-form] .cb-phone-pair :is(select,input){display:block!important;height:44px!important;margin:0!important}
 @media(max-width:350px){#BodyContainer form[data-cb-form] .cb-phone-pair{column-gap:5px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important}#BodyContainer form[data-cb-form] .cb-phone-pair label{font-size:14px!important}}
 /* Keep both controls adjacent and aligned even if a label wraps; no stacking on mobile. */
+
+/* Native two-row variant: only when an explicitly registered country and mobile
+   field are actual adjacent native siblings. All other rows retain full width.
+   Native conditions still own display/visibility; no row is forcibly shown.
+   This does not wrap, move, replace or synthesize any original input. */
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"]){
+  display:grid!important;
+  grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+  column-gap:6px!important;
+  row-gap:0!important;
+}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>*{
+  grid-column:1/-1;
+  min-width:0;
+}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>[data-cb-row="phone-country"]{grid-column:1;align-self:end}
+#BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"])>[data-cb-row="phone-mobile"]{grid-column:2;align-self:end}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]){
+  float:none!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:11px 0!important;min-width:0!important;
+}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-label-top,.form-label-left){
+  display:block!important;color:var(--cb-ink)!important;
+  font:600 16px/1.45 var(--cb-font)!important;margin:0 0 7px!important;
+  width:100%!important;min-width:0!important;
+}
+#BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-dropdown,.form-textbox){
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:44px!important;min-height:44px!important;margin:0!important;
+  border:1px solid var(--cb-line)!important;border-radius:12px!important;
+  padding:8px 11px!important;background:var(--cb-paper)!important;
+  color:var(--cb-ink)!important;box-shadow:var(--cb-control-shadow)!important;
+  font:400 16px/1.4 Arial,sans-serif!important;
+}
+@media(max-width:350px){
+ #BodyContainer form[data-cb-form] .form-section:has(>[data-cb-row="phone-country"]+[data-cb-row="phone-mobile"]){column-gap:5px!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important}
+ #BodyContainer form[data-cb-form] :is([data-cb-row="phone-country"],[data-cb-row="phone-mobile"]) :is(.form-label-top,.form-label-left){font-size:14px!important}
+}
