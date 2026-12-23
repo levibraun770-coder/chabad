@@ -990,3 +990,20 @@ form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-radio-other-input,.form-checkbox-other-input)::placeholder{color:#333;opacity:1}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-radio-other-input,.form-checkbox-other-input):disabled{-webkit-text-fill-color:#333;opacity:1}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) .form-single-column>:is(.form-checkbox-item,.form-radio-item):has(:is(.form-checkbox-other-input,.form-radio-other-input)){padding-block:9px!important}
+/* 23 Dec 2026: one page layout on every page. ChabadOne's side column ("Jewish Life", "Quick Links" and the picture tiles) is hidden on every article page, and every page title gets the same look: a small link back to the section above, then the title in the site's serif. Pages built with their own design (.cob-page, Friday, camp) keep theirs. */
+body.sites-article #co_ads_container,body.sites-article .content-footer{display:none!important}
+body.sites-article:not(:has(.cob-page)) :is(#co_body_container,#cco_body,#cco_body>.content,.content-area-parent){width:100%!important;max-width:none!important;float:none!important;margin-left:0!important;margin-right:0!important}
+body.sites-article:not(:has(.cob-page)) .body_wrapper.co_body{width:100%!important;max-width:none!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) :is(#BodyContainer .body_wrapper,#co_content_container,.master-content-wrapper,.article-header){background:#faf6ee!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header{box-sizing:border-box!important;width:100%!important;max-width:872px!important;margin:0 auto!important;padding:26px 16px 14px!important;text-align:left!important;border:0!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header .breadcrumbs{display:block!important;margin:0 0 14px!important;padding:0!important;font:700 14px/1.3 Muli,Arial,sans-serif!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header .breadcrumbs>:is(.breadcrumbs__divider,.breadcrumbs__crumb:not(:last-of-type)){display:none!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header .breadcrumbs__crumb:last-of-type{color:#83293d!important;text-decoration:none!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header .breadcrumbs__crumb:last-of-type::before{content:"\2190\00a0\00a0";font-weight:400}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) h1.article-header__title{margin:0!important;padding:0!important;color:#212e43!important;font:700 clamp(32px,4.4vw,46px)/1.14 "Playfair Display",Georgia,"Times New Roman",serif!important;letter-spacing:-.6px!important;text-align:left!important}
+/* Friday dinner: keep the page hidden for a moment until its own design is ready, so the old look never flashes. Shows anyway after 1.5 seconds. */
+@keyframes cob-reveal{to{opacity:1}}
+#BodyContainer:has(form[id="7418288"]:not([data-cb-form])) #co_content_container{opacity:0;animation:cob-reveal 0s 1.5s forwards}
+/* "Other" choice: no line; the box shows only once Other is ticked */
+form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-radio-other-input,.form-checkbox-other-input){border:0!important;border-bottom:0!important}
+form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-checkbox-item,.form-radio-item):has(input:checked) :is(.form-radio-other-input,.form-checkbox-other-input){background:#fff!important;border:1px solid #dfd0c0!important;border-radius:8px!important;padding:3px 8px!important}
