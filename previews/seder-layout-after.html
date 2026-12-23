@@ -87,6 +87,9 @@ body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#
 /* Friday dinner: keep the page hidden for a moment until its own design is ready, so the old look never flashes. Shows anyway after 1.5 seconds. */
 @keyframes cob-reveal{to{opacity:1}}
 #BodyContainer:has(form[id="7418288"]:not([data-cb-form])) #co_content_container{opacity:0;animation:cob-reveal 0s 1.5s forwards}
+/* "Other" choice: no line; the box shows only once Other is ticked */
+form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-radio-other-input,.form-checkbox-other-input){border:0!important;border-bottom:0!important}
+form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-checkbox-item,.form-radio-item):has(input:checked) :is(.form-radio-other-input,.form-checkbox-other-input){background:#fff!important;border:1px solid #dfd0c0!important;border-radius:8px!important;padding:3px 8px!important}
 </style></head>
 <body class="lang_en dir_ltr cco_body form secure sites-article">
 
