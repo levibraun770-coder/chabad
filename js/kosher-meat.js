@@ -44,6 +44,7 @@ var box=document.createElement('div');box.className='km-sel';box.innerHTML='<ul>
 after.parentNode.insertBefore(box,after.nextSibling);after.parentNode.insertBefore(sh,box);
 var bar=document.createElement('div');bar.className='km-bar';bar.innerHTML='<div><small></small><strong>$0.00</strong></div><a href="#km-sum">Review</a>';
 form.appendChild(bar);
+bar.querySelector('a').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var y=sh.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});},true);
 function set(c,n){if(n>c.max){n=c.max;}if(0>n){n=0;}c.sel.selectedIndex=n;c.sel.dispatchEvent(new Event('change',{bubbles:true}));draw();}
 function money(n){return '$'+n.toFixed(2);}
 function draw(){
