@@ -90,6 +90,15 @@ Priorities:
 
 Do not reintroduce previously rejected gray ב״ה styling.
 
+## Mandatory design inheritance for new pages and forms
+
+- Treat `css/site.css` (the current shared master style and its `--bo-*` tokens) as the canonical visual implementation. The palette above describes brand intent; the live shared stylesheet determines the exact current colors, type, title treatment, spacing, cards and buttons.
+- Before creating or updating any ChabadOne page or form, compare the live page with a current approved reference of the same type. Use the existing native page/form layout and the shared stylesheet rather than a standalone theme, duplicate hero, or independently hardcoded palette.
+- New native forms should inherit the shared `form.userform-form` rules by default. Page-specific enhancements must use the shared design tokens for typography, colors and surfaces; scope additional CSS to verified form/page identifiers. Do not opt out of the master style without a documented reason and approval.
+- Keep the native form functional: do not replace or alter native field identifiers, names, options, quantity logic, prices, conditions, validation, submissions or payment controls for a visual change. Do not modify secure card-entry, billing or required payment controls. Do not send a real test payment without explicit authorization.
+- Release gate: compare desktop and narrow mobile renders to the reference, check shared assets are actually loaded, ensure native price totals and validation still respond (without submission or real charges), and confirm page URL, navigation visibility, header/footer and controls have not changed. Record the page ID, reference page, changed asset and verification result. If live verification is blocked, report the change as repository-only, not a confirmed live fix.
+- If the master design changes, review all page-specific CSS and inline style strings for drift before publishing. The meat-order script is an example of a scoped enhancement that must inherit the master tokens instead of defining a separate visual theme.
+
 ## Important site relationships
 
 - Student-facing Jewish Life content should direct students to the Student Portal where appropriate.
