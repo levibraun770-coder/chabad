@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview: same page top on every page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e4dc;font-family:Mulish,Arial,sans-serif;color:#2e2526;padding:18px}
+h0{display:block}.cap{font:700 15px Mulish,Arial;color:#5b0017;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,232px);gap:14px;justify-content:center}
+.ph{background:#f7f3ec;border-radius:18px;overflow:hidden;height:380px;border:1px solid #d8cfc2;position:relative}
+.bar{background:#fff;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #e3dcd2}
+.bar b{font:700 12.5px "Noto Serif",Georgia,serif;color:#83293d;letter-spacing:.2px}.bar i{width:18px;height:12px;border-top:3px solid #83293d;border-bottom:3px solid #83293d;position:relative}.bar i:after{content:"";position:absolute;left:0;right:0;top:3.5px;border-top:3px solid #83293d}
+.top{padding:22px 18px 14px}
+.back{font:600 11.5px Mulish;color:#83293d;margin:0 0 10px;height:15px}
+.back.none{visibility:hidden}
+h1{font:700 26px/1.12 "Noto Serif",Georgia,serif;color:#1f2a44;margin:0 0 8px}
+.lead{font:400 12.5px/1.5 Mulish;color:#5d5557;margin:0}
+.body{padding:4px 18px}
+.card{background:#fff;border:1px solid #e3d6c6;border-radius:12px;padding:12px;margin-bottom:9px}
+.card.red{background:#5b0017;color:#fff;border:0}
+.card b{display:block;font:700 14px "Noto Serif",Georgia,serif;color:#1f2a44;margin-bottom:6px}.card.red b{color:#fff}
+.ln{height:7px;background:#eee6db;border-radius:4px;margin:6px 0}.card.red .ln{background:#7d2a40}
+.btn{height:24px;background:#83293d;border-radius:8px;margin-top:9px}
+.lbl{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3dcd2;font:700 11px Mulish;color:#5b0017;text-align:center;padding:6px}
+.note{max-width:478px;margin:14px auto 0;font:400 13px/1.5 Mulish;color:#3d3436}
+</style></head><body>
+<p class="cap" style="text-align:center">Proposal: every page starts the same way</p>
+<div class="grid">
+ <div class="ph"><div class="bar"><b>CHABAD OF BOLOGNA</b><i></i></div>
+  <div class="top"><p class="back none">.</p><h1>Welcome to Jewish Bologna</h1><p class="lead">Shabbat, kosher food, mikvah and local Jewish sites.</p></div>
+  <div class="body"><div class="card"><b>Chabad House</b><div class="ln" style="width:60%"></div><div class="btn"></div></div></div>
+  <div class="lbl">Visitor Info</div></div>
+ <div class="ph"><div class="bar"><b>CHABAD OF BOLOGNA</b><i></i></div>
+  <div class="top"><p class="back">← Visitor Info</p><h1>Shabbat in Bologna</h1><p class="lead">Join us for dinner Friday nights at the Chabad House.</p></div>
+  <div class="body"><div class="card red"><b>Parshat Vayechi</b><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div></div>
+  <div class="lbl">Shabbat in Bologna</div></div>
+ <div class="ph"><div class="bar"><b>CHABAD OF BOLOGNA</b><i></i></div>
+  <div class="top"><p class="back none">.</p><h1>Kosher Products</h1><p class="lead">Kosher groceries, meat, wine and snacks from Chabad of Bologna.</p></div>
+  <div class="body"><div class="card"><b>Frozen &amp; Refrigerated</b><div class="ln"></div><div class="ln" style="width:70%"></div></div></div>
+  <div class="lbl">Kosher Products</div></div>
+ <div class="ph"><div class="bar"><b>CHABAD OF BOLOGNA</b><i></i></div>
+  <div class="top"><p class="back">← Kosher Products</p><h1>Kosher Meat Order</h1><p class="lead">Pick your cuts by the kilo and pay online.</p></div>
+  <div class="body"><div class="card red"><b>Choose your cuts</b><div class="ln" style="width:75%"></div></div><div class="card"><b>Chicken breast</b><div class="ln" style="width:35%"></div></div></div>
+  <div class="lbl">Kosher Meat Order</div></div>
+</div>
+</body></html>
