@@ -75,7 +75,7 @@ it.card=card;ul.appendChild(card);items.push(it);
 });
 var sh=document.createElement('div');sh.className='kp-h';sh.textContent='Your selection';wrap.appendChild(sh);
 var sel=document.createElement('div');sel.className='kp-sel';
-sel.innerHTML='<ul></ul><p class="kp-msg"></p><p class="kp-t">No payment now. We will contact you to confirm prices, payment and a pickup time.</p>';
+sel.innerHTML='<ul></ul><p class="kp-msg"></p><p class="kp-t">We will confirm availability and arrange a pickup time.</p>';
 wrap.appendChild(sel);
 row.parentNode.insertBefore(wrap,row);
 var bar=document.createElement('div');bar.className='kp-bar';
