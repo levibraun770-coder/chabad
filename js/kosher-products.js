@@ -97,7 +97,7 @@ var li=document.createElement('li');var a=document.createElement('span');a.textC
 if(!lines.length){var e=document.createElement('li');e.className='kp-e';e.textContent='No products chosen yet.';ul.appendChild(e);}
 else{sel.classList.remove('kp-err');sel.querySelector('.kp-msg').textContent='';}
 box.value=lines.join('\n');
-bar.querySelector('strong').textContent=lines.length?lines.length+(lines.length>1?' products':' product')+' · '+count+(count>1?' items':' item'):'No products yet';
+bar.querySelector('strong').textContent=count?count+(count>1?' items':' item'):'No products yet';
 }
 function check(e){
 if(items.some(function(it){return it.q>0;})){return;}
