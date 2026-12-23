@@ -1007,3 +1007,9 @@ body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#
 /* "Other" choice: no line; the box shows only once Other is ticked */
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-radio-other-input,.form-checkbox-other-input){border:0!important;border-bottom:0!important}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :is(.form-checkbox-item,.form-radio-item):has(input:checked) :is(.form-radio-other-input,.form-checkbox-other-input){background:#fff!important;border:1px solid #dfd0c0!important;border-radius:8px!important;padding:3px 8px!important}
+/* 23 Dec 2026 (Levi: "Make them match"): every page starts the same way. No small red label above titles; no empty space or line around ChabadOne's title band; Shabbat page uses the same side margin as the other pages. Remove this block to roll back. */
+body.cco_body .cob-page .cob-hero .cob-kicker{display:none!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .master-content-wrapper{padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;border:0!important;box-shadow:none!important;min-height:0!important}
+body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header{padding:22px 16px 18px!important}
+body.cco_body .cob-page.cob-native.cob-shabbat{padding-left:15px!important;padding-right:15px!important}
+@media(min-width:701px){body.cco_body .cob-page.cob-native.cob-shabbat{padding-left:clamp(18px,5vw,68px)!important;padding-right:clamp(18px,5vw,68px)!important}}
