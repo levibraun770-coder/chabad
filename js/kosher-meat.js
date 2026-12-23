@@ -1,0 +1,68 @@
+/* Kosher Meat Order (chabadbologna.com/7779470): cut cards with - and +, selection box and total bar.
+   Runs only on a form that holds the note block with class km-note. Native fields, prices and payment stay ChabadOne's.
+   Added 23 Dec 2026, approved by Levi. */
+var KM_CSS='form.km-form.km-a.km-b.km-c.km-d.km-e{--km-w:#81293e;--km-w2:#5b0017;--km-o:#f28c28;--km-l:#dfd0c0;--km-p:#fffdf9;--km-i:#173b45;font-family:Muli,Arial,sans-serif}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-hero{position:relative;overflow:hidden;background:var(--km-w2);color:#fff;border-radius:18px;padding:30px 24px;margin:0 0 18px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-hero:after{content:"";position:absolute;width:170px;height:170px;border:36px solid rgba(242,140,40,.14);border-radius:50%;right:-80px;top:-90px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-hero b{display:block;color:#ffc27f;font-size:13px;margin:0 0 6px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-hero h2{margin:0;color:#fff!important;font:700 34px/1.1 Georgia,serif!important}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-hero p{margin:10px 0 0;color:#f6e9ec;font-size:16px;line-height:1.55}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-pills span{background:rgba(255,255,255,.13);border-radius:99px;padding:4px 12px;font-size:13px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-h{margin:22px 0 8px;color:var(--km-w);font:700 23px/1.2 Georgia,serif}\nform.km-form.km-a.km-b.km-c.km-d.km-e li.km-row{padding:0!important;margin:0 0 10px!important;list-style:none}\nform.km-form.km-a.km-b.km-c.km-d.km-e li.km-row>*:not(.km-card){display:none!important}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-card{display:flex;align-items:center;gap:12px;background:var(--km-p);border:1px solid var(--km-l);border-radius:14px;padding:13px 12px 13px 16px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-card.on{border-color:var(--km-o);box-shadow:0 0 0 2px rgba(242,140,40,.25)}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-n{flex:1;min-width:0}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-n b{display:block;font-size:17px;color:#2e2526}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-n small{color:#706568;font-size:14px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-s{display:flex;align-items:center;gap:6px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-s button{width:44px;height:44px;border-radius:12px;border:1px solid var(--km-l);background:#f7f4ef;color:var(--km-w);font:700 22px/1 Arial,sans-serif;cursor:pointer;padding:0}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-s button.km-p{background:var(--km-w);color:#fff;border-color:var(--km-w)}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-s button[disabled]{opacity:.35;cursor:default}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-s output{width:50px;text-align:center;font-weight:700;font-size:15px;color:#2e2526}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-sel{background:#fff;border:1px solid var(--km-l);border-radius:15px;padding:18px;margin:8px 0 14px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-sel ul{list-style:none;margin:0;padding:0}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-sel li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--km-l);font-size:15px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-sel li.km-e{color:#706568}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-weight:700}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-t strong{font:700 27px Georgia,serif;color:var(--km-w)}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--km-w2);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-bar small{display:block;color:#f6e9ec;font-size:13px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-bar strong{font:700 21px Georgia,serif}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-bar a{background:var(--km-o);color:#351c0c!important;text-decoration:none!important;font-weight:700;border-radius:10px;padding:11px 16px}\nform.km-form.km-a.km-b.km-c.km-d.km-e .km-note{background:#fff8ef;border-left:4px solid var(--km-o);border-radius:10px;padding:14px 16px;margin:6px 0;font-size:15px;line-height:1.55}';
+(function(){
+function run(){
+var me=document.querySelector('.km-note');if(!me){return;}
+var form=me.closest('form');if(!form){return;}
+if(form.classList.contains('km-form')){return;}
+form.classList.add('km-form','km-a','km-b','km-c','km-d','km-e');
+var st=document.createElement('style');st.textContent=KM_CSS;document.head.appendChild(st);
+var chicken=['Chicken breast','Chicken leg quarters','Pargiot – short','Pargiot – skinless'];
+var rows=[].slice.call(form.querySelectorAll('li'));var cuts=[];
+rows.forEach(function(li){
+var sel=li.querySelector('select');if(!sel){return;}
+var lab=li.querySelector('label');if(!lab){return;}
+var t=lab.textContent.replace(/\s+/g,' ').trim();
+var m=t.match(/^(.+?) · \$(\d+)( per kg)?$/);if(!m){return;}
+var c={li:li,sel:sel,name:m[1],price:+m[2],kg:!!m[3],max:sel.options.length-1};
+c.grp=chicken.indexOf(c.name)>-1?'Chicken':(c.kg?'Beef':'');
+cuts.push(c);
+});
+if(!cuts.length){return;}
+var first=cuts[0].li;
+var hero=document.createElement('div');hero.className='km-hero';
+hero.innerHTML='<b>Kosher food in Bologna</b><h2>Choose your cuts</h2><p>Choose your chicken and beef by the kilo. Pay online in US dollars and collect your order at Chabad of Bologna.</p><div class="km-pills"><span>Prices per kg</span><span>Pay by card, USD</span><span>Pickup only</span></div>';
+first.parentNode.insertBefore(hero,first);
+var last='';
+cuts.forEach(function(c,i){
+c.li.classList.add('km-row');
+if(c.grp!==last){var h=document.createElement('div');h.className='km-h';h.textContent=c.grp||'Test payment';c.li.parentNode.insertBefore(h,c.li);last=c.grp;}
+var card=document.createElement('div');card.className='km-card';
+card.innerHTML='<div class="km-n"><b></b><small></small></div><div class="km-s"><button type="button" aria-label="Less">−</button><output></output><button type="button" class="km-p" aria-label="More">+</button></div>';
+card.querySelector('b').textContent=c.name;
+var bs=card.querySelectorAll('button');
+bs[0].addEventListener('click',function(){set(c,c.sel.selectedIndex-1);});
+bs[1].addEventListener('click',function(){set(c,c.sel.selectedIndex+1);});
+c.card=card;c.li.appendChild(card);
+c.sel.addEventListener('change',draw);
+});
+var after=cuts[cuts.length-1].li;
+var sh=document.createElement('div');sh.className='km-h';sh.id='km-sum';sh.textContent='Your selection';
+var box=document.createElement('div');box.className='km-sel';box.innerHTML='<ul></ul><div class="km-t"><span>Total</span><strong>$0.00</strong></div>';
+after.parentNode.insertBefore(box,after.nextSibling);after.parentNode.insertBefore(sh,box);
+var bar=document.createElement('div');bar.className='km-bar';bar.innerHTML='<div><small></small><strong>$0.00</strong></div><a href="#km-sum">Review</a>';
+form.appendChild(bar);
+function set(c,n){if(n>c.max){n=c.max;}if(0>n){n=0;}c.sel.selectedIndex=n;c.sel.dispatchEvent(new Event('change',{bubbles:true}));draw();}
+function money(n){return '$'+n.toFixed(2);}
+function draw(){
+var tot=0,kg=0,items=[];
+cuts.forEach(function(c){
+var q=c.sel.selectedIndex;var unit=c.kg?' kg':'';
+c.card.classList.toggle('on',q>0);
+c.card.querySelector('output').textContent=q+unit;
+c.card.querySelector('small').textContent='$'+c.price+(c.kg?' per kg':'')+(q>0?' · '+money(q*c.price):'');
+var bs=c.card.querySelectorAll('button');bs[0].disabled=!(q>0);bs[1].disabled=!(c.max>q);
+if(q>0){tot+=q*c.price;if(c.kg){kg+=q;}items.push([c.name+(c.kg?' · '+q+' kg':''),money(q*c.price)]);}
+});
+var ul=box.querySelector('ul');ul.innerHTML='';
+if(!items.length){var e=document.createElement('li');e.className='km-e';e.textContent='No cuts selected yet.';ul.appendChild(e);}
+items.forEach(function(x){var li=document.createElement('li');var a=document.createElement('span');a.textContent=x[0];var b=document.createElement('span');b.textContent=x[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+box.querySelector('strong').textContent=money(tot);bar.querySelector('strong').textContent=money(tot);
+bar.querySelector('small').textContent=items.length?items.length+(items.length>1?' items':' item')+(kg?' · '+kg+' kg':''):'No cuts selected';
+}
+draw();
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
+})();
