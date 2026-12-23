@@ -1011,10 +1011,13 @@ form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) :
 body.cco_body .cob-page .cob-hero .cob-kicker{display:none!important}
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .master-content-wrapper{padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;border:0!important;box-shadow:none!important;min-height:0!important}
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header{padding:22px 16px 18px!important}
-body.cco_body .cob-page.cob-native.cob-shabbat{padding-left:15px!important;padding-right:15px!important}
+/* Shabbat page (its own box #cob-sh): same edges, top space and back-link gap as the other pages */
+body.cco_body .cob-page.cob-native.cob-shabbat{background:#faf6ee!important;padding:28px clamp(18px,5vw,68px) 42px!important}
+@media(max-width:700px){body.cco_body .cob-page.cob-native.cob-shabbat{padding:18px 15px 30px!important}}
+body.cco_body .cob-shabbat #cob-sh{background:transparent!important;padding:0 2px!important}
+body.cco_body .cob-shabbat #cob-sh>nav{margin:0 0 12px!important}
 /* same block: remove the empty space above ChabadOne's title band and the line under it */
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) :is(#BodyContainer .body_wrapper,#co_content_container,#co_body_container,#cco_body,#cco_body>.content,.content-area-parent){padding-top:0!important;margin-top:0!important;border-top:0!important}
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header~*{border-top:0!important;box-shadow:none!important}
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header{border-bottom:0!important;box-shadow:none!important}
 body.sites-article:not(:has(.cob-page)):not(:has(form[data-cb-form])):not(:has(#gywinter)) .article-header::after{display:none!important}
-@media(min-width:701px){body.cco_body .cob-page.cob-native.cob-shabbat{padding-left:clamp(18px,5vw,68px)!important;padding-right:clamp(18px,5vw,68px)!important}}
