@@ -1091,3 +1091,8 @@ html body.cco_body #footer .cs-f-social-icons a.fa{font-size:23px!important;line
 html body.cco_body #footer .cs-f-social-icons a.fa:is(:hover,:focus-visible){color:#fff!important}
 /* Kosher Meals page: WhatsApp button as wide as the Shabbat box beside it (all boxes on a page the same) */
 html body.cco_body .cob-meals-page .cob-meal-card .cob-button{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important}
+
+/* PREVIEW ONLY (html.cb-pv, set when the address has cbpreview): forms matched to Friday Night Dinner. Not live for visitors. */
+html.cb-pv #BodyContainer form :is(input,textarea)::placeholder{color:#8d8588!important;opacity:1!important}
+html.cb-pv #BodyContainer form :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
+html.cb-pv body form.userform-form:not([id="7741737"]) .form-header{font:700 24px/1.25 Muli,Arial,sans-serif!important;color:#741d36!important;letter-spacing:0!important}
