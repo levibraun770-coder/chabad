@@ -1048,3 +1048,20 @@ form.userform-form[id="7418288"] :is(.form-radio-other-input,.form-checkbox-othe
 #BodyContainer form:has(#comment) *{max-width:100%;box-sizing:border-box}
 #BodyContainer form:has(#comment) :is(button,input[type="submit"]){margin-top:20px!important}
 #BodyContainer form:has(#comment) input[type="checkbox"]{accent-color:#81293e!important;width:18px!important;height:18px!important;margin:2px 9px 0 0!important;vertical-align:top!important}
+/* 24 Dec 2026 (Levi: "1 to 5, go ahead and publish"): fixes 1 to 5 */
+/* 1. Footer: address line in cream like the phone number, every page */
+body.cco_body #footer :is(.footer-city-state,.footer-country,.footer-address){color:#fff4e7!important;opacity:1!important}
+/* 2. Jewish Bologna: map cards get the dark title and a full-width wine "Open map" button, like Visitor Info; the whole card opens the map */
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]){position:relative!important;display:flex!important;flex-direction:column!important}
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3{margin:0 0 6px!important;font:700 24px/1.25 "Playfair Display",Georgia,"Times New Roman",serif!important;color:#1f2a44!important}
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a{color:#1f2a44!important;font:inherit!important;text-decoration:none!important;border:0!important}
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a::before{content:""!important;position:absolute!important;inset:0!important;z-index:2!important;border-radius:inherit!important}
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"])::after{content:"Open map \2192"!important;display:block!important;position:static!important;width:auto!important;height:auto!important;border:0!important;margin:16px 0 0!important;padding:12px 16px!important;border-radius:10px!important;background:#83293d!important;color:#fff!important;font:600 15px/1.35 Muli,Mulish,Arial,sans-serif!important;text-align:center!important;z-index:1!important}
+.cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]):hover::after{background:#692035!important}
+/* 3. Jewish Life: card buttons stretch across the card, like Visitor Info and Jewish Holidays */
+html body.cco_body .cob-native .cob-shell .cob-grid:has(> a.cob-card[href*="7259959"]):has(> a.cob-card[href*="7459103"]) a.cob-card .cob-link{display:block!important;text-align:center!important;width:auto!important}
+/* 4. Payment & Refund Policy: every card heading in the dark title style */
+.cob-page :is(main,.cob-shell):has(a[href^="mailto:"]):has(a[href*="wa.me"]):has(.cob-policy-text,.cob-section) :is(.cob-section,.cob-policy-text) h2{font:700 24px/1.25 "Playfair Display",Georgia,"Times New Roman",serif!important;color:#1f2a44!important;letter-spacing:0!important;text-transform:none!important}
+/* 5. Contact Us: hint words in grey, so they don't look typed in */
+#BodyContainer form:has(#comment) :is(input,textarea)::placeholder{color:#8d8588!important;opacity:1!important}
+#BodyContainer form:has(#comment) :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
