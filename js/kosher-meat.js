@@ -184,7 +184,7 @@ if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUT
 }catch(e){}finally{busy=false;}
 }
 fix();
-new MutationObserver(function(){setTimeout(fix,0);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+var tq=0;new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=0;fix();},120);}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* Phones: the fixed bottom bar (item count and Review) jumps around while the keyboard is open, so it is hidden while a box is being typed in. */
 function bar(){var a=document.querySelector('a[href="#kp-summary"]');var el=a;while(el&&el!==document.body){if(getComputedStyle(el).position==='fixed')return el;el=el.parentElement;}return null;}
 function typing(t){return t&&f.contains(t)&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/checkbox|radio|submit|button|hidden/.test(t.type)));}
@@ -217,7 +217,12 @@ s.addEventListener('change',function(){a.value=s.value;a.dispatchEvent(new Event
 a.value=s.value;
 a.style.setProperty('display','none','important');a.tabIndex=-1;
 sub(a,'Country code');
-var p=f.querySelector('input[id$="_phone"]');if(p){sub(p,'Phone number');p.setAttribute('inputmode','tel');}
+var p=f.querySelector('input[id$="_phone"]');if(p){sub(p,'Phone number');p.setAttribute('inputmode','tel');
+/* Phone autofill (Levi, 24 Dec: Android filled only the last digits, the area code went into the hidden Area Code box):
+   the visible box asks for the whole number, the list for the country code, the hidden box for nothing. A number that
+   arrives with +39 / 0039 in front sets the list and keeps the rest in the box. */
+p.setAttribute('autocomplete','tel-national');p.removeAttribute('maxlength');s.setAttribute('autocomplete','tel-country-code');a.setAttribute('autocomplete','off');
+if(!p.dataset.cbTel){p.dataset.cbTel='1';var split=function(){var v=(p.value||'').trim(),m=v.match(/^(?:\+|00)\s*(\d+)(.*)$/);if(!m)return;var d=(m[1]+m[2]).replace(/\D/g,'');for(var n=3;n>0;n--){var c='+'+d.slice(0,n),idx=-1;for(var i=0;i<s.options.length;i++){if(s.options[i].value===c){if(idx<0||s.options[i].textContent==='Italy +39'||s.options[i].textContent==='United States +1')idx=i;}}if(idx>-1){s.selectedIndex=idx;a.value=c;p.value=d.slice(n);return;}}};p.addEventListener('input',split);p.addEventListener('change',split);p.addEventListener('blur',split);}}
 return true;
 }
 function run(){var fs=forms(),ok=false;fs.forEach(function(f){if(fit(f))ok=true;});if(!ok&&++tries<60)setTimeout(run,500);}
