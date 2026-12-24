@@ -11,7 +11,7 @@
 'use strict';
 var PRICES={meat:55,veg:40};
 var CODES=[['Italy',39],['Israel',972],['United States / Canada',1],['United Kingdom',44],['France',33],['Germany',49],['Switzerland',41],['Spain',34],['Netherlands',31],['Belgium',32],['Austria',43],['Argentina',54],['Brazil',55],['Mexico',52],['Australia',61],['South Africa',27],['Russia',7],['Ukraine',380],['Other',0]];
-var P='html body form.userform-form.mo-form[id="7419841"]';
+var P='html body form.userform-form.mo-form.mo-form.mo-form.mo-form[id="7419841"][id][id]';
 var CSS=P+' .form-section>li.form-line{padding:16px 0!important}'+
  P+' .form-section>li.form-line.mo-hide{display:none!important}'+
  P+' .form-radio-item,'+P+' .form-checkbox-item{margin-bottom:12px!important}'+
