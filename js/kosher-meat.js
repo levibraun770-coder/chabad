@@ -67,3 +67,61 @@ draw();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
+
+/* Kosher Products request page (chabadbologna.com/7783678, form 7783678 only). Added 24 Dec 2026, asked by Levi:
+   bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page.
+   Wording stays as Levi approved ("confirm prices and availability"). Lives here because this file already loads
+   on every page from the ChabadOne footer. Remove this block to roll back. */
+(function(){
+var tries=0;
+function start(){
+var f=document.getElementById('7783678');
+if(!document.body||!f||!f.querySelector('button')){if(++tries<80)setTimeout(start,500);return;}
+var busy=false;
+function nativeBox(){var r=null;f.querySelectorAll('input[type=checkbox]').forEach(function(cb){if(r||cb.id==='kp4-cb'||cb.id==='kp-news-cb')return;var row=cb.closest('li');if(row&&row.textContent.indexOf('receive news')>-1)r=cb;});return r;}
+function isPrint(el){
+if(el.children.length)return false;
+var t=(el.textContent||'').trim();
+if(t.length===1&&t.charCodeAt(0)===0xF02F)return true;
+if(/print/i.test(el.className||''))return true;
+try{var c=getComputedStyle(el,'::before').content||'';if(c.indexOf('\uF02F')>-1)return true;}catch(e){}
+return false;
+}
+function fix(){
+if(busy)return;busy=true;
+try{
+var total=0;
+f.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==='+'){var s=b.previousElementSibling;var v=s?parseInt(s.textContent,10):0;if(v>0)total+=v;}});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+while((n=w.nextNode()))list.push(n);
+list.forEach(function(t){var v=t.nodeValue,o=v;
+v=v.replace('No products selected yet.','No items selected yet.');
+if(/\d+ product\(s\) selected/.test(v)||v.trim()==='No products selected')v=total?total+(total===1?' item':' items'):'No items selected';
+if(v!==o)t.nodeValue=v;});
+f.querySelectorAll('span,i,div,a,em').forEach(function(el){if(el.style.display!=='none'&&isPrint(el))el.style.setProperty('display','none','important');});
+f.querySelectorAll('button[type=submit],input[type=submit]').forEach(function(b){
+if(b.tagName==='BUTTON'){if(b.textContent.trim()==='SUBMIT')b.textContent='Submit';}else if(b.value==='SUBMIT'){b.value='Submit';}
+b.style.setProperty('text-transform','none','important');});
+var kn=document.getElementById('kp-news');
+if(kn&&!document.getElementById('kp4-cb')){
+var nat=nativeBox(),old=kn.querySelector('input[type=checkbox]');
+Array.prototype.forEach.call(kn.children,function(ch){if(!ch.querySelector('button')&&ch.tagName!=='BUTTON')ch.style.setProperty('display','none','important');});
+kn.style.setProperty('background','none','important');kn.style.setProperty('border','0','important');kn.style.setProperty('padding','0','important');kn.style.setProperty('text-align','left','important');
+var l=document.createElement('label');
+l.style.cssText='display:flex!important;align-items:center!important;gap:8px!important;margin:14px 0!important;padding:0!important;cursor:pointer;font-size:15px;color:var(--bo-ink,#212e43);text-align:left!important';
+var i=document.createElement('input');i.type='checkbox';i.id='kp4-cb';
+i.checked=nat?nat.checked:(old?old.checked:true);
+i.style.cssText='position:static!important;margin:0!important;width:16px;height:16px;accent-color:var(--bo-wine,#83293d);flex:0 0 auto';
+var s=document.createElement('span');s.textContent='I would like to receive news and updates by email';
+s.style.cssText='position:static!important;transform:none!important;margin:0!important';
+l.appendChild(i);l.appendChild(s);kn.insertBefore(l,kn.firstChild);
+var sync=function(){var nb=nativeBox();if(nb)nb.checked=i.checked;var ob=kn.querySelector('input[type=checkbox]:not(#kp4-cb)');if(ob&&ob.checked!==i.checked){ob.checked=i.checked;}};
+i.addEventListener('change',sync);sync();
+}
+}catch(e){}finally{busy=false;}
+}
+fix();
+new MutationObserver(function(){setTimeout(fix,0);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
