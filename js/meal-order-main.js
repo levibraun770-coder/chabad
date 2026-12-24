@@ -9,7 +9,6 @@
    Roll back: remove the footer line, or empty this file. */
 (function(){
 'use strict';
-if(/mopreview/i.test(location.href)&&!window.__moNext){window.__moNext=1;var n=document.createElement('script');n.src='https://levibraun770-coder.github.io/chabad/js/meal-order-next.js?t='+Date.now();document.body.appendChild(n);return;}
 var PRICES={meat:55,veg:40};
 var CODES=[['Italy',39],['Israel',972],['United States / Canada',1],['United Kingdom',44],['France',33],['Germany',49],['Switzerland',41],['Spain',34],['Netherlands',31],['Belgium',32],['Austria',43],['Argentina',54],['Brazil',55],['Mexico',52],['Australia',61],['South Africa',27],['Russia',7],['Ukraine',380],['Other',0]];
 var P='html body form.userform-form.mo-form.mo-form.mo-form.mo-form[id="7419841"][id][id]';
@@ -37,7 +36,9 @@ function phone(li){if(!li||li.querySelector('.mo-cc'))return null;var inp=li.que
    Each picked day gets a box: Lunch or Dinner, Meat & Fish or Vegetarian, preferred dish, number of people.
    The total adds up every day. On submit the day-by-day order is written at the top of Notes, and the
    form's own fields are filled from it (first day's date and choices, all people, the grand total). */
-var NICE=/mototal/i.test(location.href);
+var NICE=true;
+var MAINS=[['Schnitzel',/schnitzel/i],['Salmon',/salmon/i],['Meatballs',/meatball/i],['Chicken leg',/chicken/i],['Pargiot',null]];
+function unreq(li){if(!li)return;li.classList.remove('form-line-required','jf-required');Array.prototype.forEach.call(li.querySelectorAll('input,select,textarea'),function(i){i.removeAttribute('required');i.removeAttribute('aria-required');if(i.className)i.className=i.className.replace(/validate\[[^\]]*\]/g,'').replace(/\brequired\b/g,'');});}
 var MULTI=true; /* live: Levi said "Live" 24 Dec 2026 17:31 UTC */
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -60,6 +61,7 @@ var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fff
  P+' .mo-day select,'+P+' .mo-day input{width:100%!important;min-height:44px!important;box-sizing:border-box!important;border:1px solid #e3d3bf!important;border-radius:10px!important;background:#fff!important;padding:0 12px!important;font:15px Arial,sans-serif!important;margin:0!important}'+
  P+' .mo-step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px}'+P+' .mo-step button{min-height:44px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:700 22px Arial,sans-serif;color:#81293e;cursor:pointer}'+P+' .mo-step input{text-align:center}'+
  P+' .mo-sel{background:#fcf2e7;border:1px solid #e8dbcc;border-radius:20px;padding:18px;margin:4px 0 0}'+P+' .mo-sel-h{font:700 22px/1.2 Georgia,serif;color:#212e43;margin:0 0 8px}'+P+' .mo-sel ul{list-style:none;margin:0;padding:0}'+P+' .mo-sel li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed #e8dbcc;font:15px/1.4 Arial,sans-serif;color:#212e43}'+P+' .mo-sel li small{display:block;color:#434c59;font-size:13px}'+P+' .mo-sel li.mo-empty{color:#434c59}'+P+' .mo-sel-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font:700 16px Arial,sans-serif;color:#212e43}'+P+' .mo-sel-t strong{font:700 27px Georgia,serif;color:#83293d}'+
+ P+' .mo-pills{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+P+' .mo-pills button{min-height:48px;border:1px solid #e3d3bf;border-radius:14px;background:#fff;font:600 15px Arial,sans-serif;color:#173b45;cursor:pointer;padding:8px 10px;text-align:left;position:relative}'+P+' .mo-pills button:before{content:"";display:inline-block;width:16px;height:16px;border:2px solid #c9b49b;border-radius:50%;margin-right:10px;vertical-align:-3px;box-sizing:border-box}'+P+' .mo-pills button.mo-on{border-color:#81293e;background:#fcf1f1;color:#81293e}'+P+' .mo-pills button.mo-on:before{border-color:#81293e;background:#81293e;box-shadow:inset 0 0 0 3px #fcf1f1}'+P+' .mo-note{font:italic 13px/1.4 Arial,sans-serif;color:#5b6670;margin:-2px 0 8px}'+
  P+' .mo-sub{margin-top:10px;font:600 14px Arial,sans-serif;color:#173b45}';
 function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function nice(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2],12);return WD[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];}
@@ -73,23 +75,25 @@ function multi(f,o){
  var dli=o.dli,typeLi=o.typeLi,mealLi=findLi(f,/lunch or dinner/i),peopleLi=o.peopleLi,meatLi=o.meatLi,vegLi=o.vegLi,notesLi=findLi(f,/^\s*notes/i),totIn=o.totIn,sum=o.sum;
  var DISH={meat:opts(meatLi),veg:opts(vegLi)};
  [typeLi,mealLi,peopleLi,meatLi,vegLi].forEach(function(li){if(li)li.classList.add('mo-hide','mo-keep');});
+ [mealLi,meatLi,vegLi].forEach(unreq);
+ var prefP=null;Array.prototype.forEach.call(f.querySelectorAll('p'),function(x){if(!prefP&&/your preference/i.test(x.textContent))prefP=x;});var PREF=prefP?prefP.textContent.trim():'';if(prefP)prefP.style.display='none';
+ (function(){var pay=null;Array.prototype.forEach.call(f.querySelectorAll('li'),function(li){var l=lab(li);if(!pay&&l&&/^\s*payment/i.test(l.textContent))pay=li;});var ph=null;Array.prototype.forEach.call(f.querySelectorAll('li'),function(li){if(!ph&&/personal information/i.test(li.textContent)&&li.querySelector('h1,h2,h3'))ph=li;});if(!pay||!ph)return;var mv=[ph];var n=ph.nextElementSibling;while(n&&!(/my order/i.test(n.textContent)&&n.querySelector('h1,h2,h3'))){mv.push(n);n=n.nextElementSibling;}mv.forEach(function(x){pay.parentNode.insertBefore(x,pay);});})();
  var box=dli.querySelector('.mo-date-row');if(box)imp(box,{display:'none'});
  var pick=dli.querySelector('img');if(pick&&pick.closest('.mo-date-row')===null)imp(pick,{display:'none'});
  var cal=document.createElement('div');cal.className='mo-cal';dli.appendChild(cal);
  var dayLi=document.createElement('li');dayLi.className='form-line mo-days-li';var days=document.createElement('div');days.className='mo-days';dayLi.appendChild(days);dli.parentNode.insertBefore(dayLi,dli.nextSibling);
  var today=new Date();today.setHours(12,0,0,0);var view=new Date(today.getFullYear(),today.getMonth(),1,12);
- var sel={};
- function drawCal(){cal.innerHTML='';var h=document.createElement('div');h.className='mo-cal-head';var pv=document.createElement('button');pv.type='button';pv.textContent='\u2039';pv.setAttribute('aria-label','Previous month');var nx=document.createElement('button');nx.type='button';nx.textContent='\u203A';nx.setAttribute('aria-label','Next month');var t=document.createElement('span');t.textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();var first=view.getFullYear()===today.getFullYear()&&view.getMonth()===today.getMonth();pv.disabled=first;if(first)pv.style.visibility='hidden';pv.onclick=function(){view.setMonth(view.getMonth()-1);drawCal();};nx.onclick=function(){view.setMonth(view.getMonth()+1);drawCal();};h.appendChild(pv);h.appendChild(t);h.appendChild(nx);cal.appendChild(h);
+ var sel={};var maxD=new Date(today);maxD.setMonth(maxD.getMonth()+1);
+ function drawCal(){cal.innerHTML='';var h=document.createElement('div');h.className='mo-cal-head';var pv=document.createElement('button');pv.type='button';pv.textContent='\u2039';pv.setAttribute('aria-label','Previous month');var nx=document.createElement('button');nx.type='button';nx.textContent='\u203A';nx.setAttribute('aria-label','Next month');var t=document.createElement('span');t.textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();var first=view.getFullYear()===today.getFullYear()&&view.getMonth()===today.getMonth();pv.disabled=first;if(first)pv.style.visibility='hidden';pv.onclick=function(){view.setMonth(view.getMonth()-1);drawCal();};if(new Date(view.getFullYear(),view.getMonth()+1,1,12)>maxD){nx.disabled=true;nx.style.visibility='hidden';}nx.onclick=function(){view.setMonth(view.getMonth()+1);drawCal();};h.appendChild(pv);h.appendChild(t);h.appendChild(nx);cal.appendChild(h);
   var g=document.createElement('div');g.className='mo-cal-grid';['S','M','T','W','T','F','S'].forEach(function(x){var s=document.createElement('div');s.className='mo-wd';s.textContent=x;g.appendChild(s);});
   var start=new Date(view);for(var i=0;i<start.getDay();i++)g.appendChild(document.createElement('span'));
-  var d=new Date(view);while(d.getMonth()===view.getMonth()){(function(dd){var b=document.createElement('button');b.type='button';b.textContent=dd.getDate();var k=key(dd),wd=dd.getDay();if(wd===5||wd===6||dd<today){b.disabled=true;}else{b.setAttribute('aria-pressed',!!sel[k]);if(sel[k])b.className='mo-on';b.onclick=function(){if(sel[k])delete sel[k];else sel[k]={meal:'',kind:'',dish:'',n:''};drawCal();drawDays();};}b.setAttribute('aria-label',nice(k));g.appendChild(b);})(new Date(d));d.setDate(d.getDate()+1);}
+  var d=new Date(view);while(d.getMonth()===view.getMonth()){(function(dd){var b=document.createElement('button');b.type='button';b.textContent=dd.getDate();var k=key(dd),wd=dd.getDay();if(wd===5||wd===6||dd<today||dd>maxD){b.disabled=true;}else{b.setAttribute('aria-pressed',!!sel[k]);if(sel[k])b.className='mo-on';b.onclick=function(){if(sel[k])delete sel[k];else sel[k]={kind:'',dish:'',n:''};drawCal();drawDays();};}b.setAttribute('aria-label',nice(k));g.appendChild(b);})(new Date(d));d.setDate(d.getDate()+1);}
   cal.appendChild(g);}
  function line(k){var s=sel[k],n=parseInt(s.n,10)||0;return s.kind&&n?n*PRICES[s.kind]:0;}
  function drawDays(){days.innerHTML='';Object.keys(sel).sort().forEach(function(k){var s=sel[k];var c=document.createElement('div');c.className='mo-day';c.setAttribute('data-day',k);
   var h=document.createElement('div');h.className='mo-day-head';var tt=document.createElement('span');tt.textContent=nice(k);var rm=document.createElement('button');rm.type='button';rm.textContent='Remove';rm.onclick=function(){delete sel[k];drawCal();drawDays();};h.appendChild(tt);h.appendChild(rm);c.appendChild(h);
-  c.appendChild(q('Lunch or dinner?'));c.appendChild(seg(['Lunch','Lunch'],['Dinner','Dinner'],s.meal,function(v){s.meal=v;drawDays();}));
   c.appendChild(q('Meat & Fish or Vegetarian?'));c.appendChild(seg(['meat','Meat & Fish ($55)'],['veg','Vegetarian ($40)'],s.kind,function(v){if(s.kind!==v)s.dish='';s.kind=v;drawDays();}));
-  if(s.kind){c.appendChild(q('Preferred dish'));var se=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent='Choose a dish';se.appendChild(o0);DISH[s.kind].forEach(function(x){var op=document.createElement('option');op.value=x.v;op.textContent=x.t;if(x.v===s.dish)op.selected=true;se.appendChild(op);});se.onchange=function(){s.dish=se.value;total();};c.appendChild(se);}
+  if(s.kind==='meat'){c.appendChild(q('Preferred main dish'));if(PREF){var nt=document.createElement('div');nt.className='mo-note';nt.textContent=PREF;c.appendChild(nt);}var pl=document.createElement('div');pl.className='mo-pills';MAINS.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=m[0];b.setAttribute('aria-pressed',s.dish===m[0]);if(s.dish===m[0])b.className='mo-on';b.onclick=function(){s.dish=m[0];Array.prototype.forEach.call(pl.children,function(x){x.className=x===b?'mo-on':'';x.setAttribute('aria-pressed',x===b);});total();};pl.appendChild(b);});c.appendChild(pl);}
   c.appendChild(q('How many people?'));var ni=document.createElement('input');ni.type='number';ni.min='1';ni.max='99';ni.setAttribute('inputmode','numeric');ni.value=s.n;ni.oninput=function(){s.n=ni.value;sb.textContent=subt(k);total();};ni.onchange=ni.oninput;var stp=document.createElement('div');stp.className='mo-step';function bt(t,l,d){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.onclick=function(){var v=(parseInt(ni.value,10)||0)+d;if(v<1)v=d>0?1:'';if(v>99)v=99;ni.value=v;ni.oninput();};return b;}stp.appendChild(bt('\u2212','Fewer people',-1));stp.appendChild(ni);stp.appendChild(bt('+','More people',1));c.appendChild(stp);
   var sb=document.createElement('div');sb.className='mo-sub';sb.textContent=subt(k);c.appendChild(sb);
   days.appendChild(c);});
@@ -106,22 +110,22 @@ function multi(f,o){
  function drawSel(ks,t){if(!selBox){selBox=document.createElement('div');selBox.className='mo-sel';sum.parentNode.insertBefore(selBox,sum);sum.style.display='none';var tl=sum.parentNode;Array.prototype.forEach.call(tl.children,function(ch){if(ch!==selBox&&ch!==sum)imp(ch,{display:'none'});});}
   var h='<div class="mo-sel-h">Your selection</div><ul>';
   if(!ks.length)h+='<li class="mo-empty">Pick your days above to see your total.</li>';
-  ks.sort().forEach(function(k){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.meal)bits.push(x.meal);if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(n)bits.push(n+(n===1?' person':' people'));h+='<li><span><b></b><small></small></span><strong></strong></li>';});
+  ks.sort().forEach(function(k){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(x.kind==='meat'&&x.dish)bits.push(x.dish);if(n)bits.push(n+(n===1?' person':' people'));h+='<li><span><b></b><small></small></span><strong></strong></li>';});
   h+='</ul><div class="mo-sel-t"><span>Total</span><strong>$'+t+'</strong></div>';selBox.innerHTML=h;
-  var lis=selBox.querySelectorAll('li:not(.mo-empty)');ks.forEach(function(k,i){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.meal)bits.push(x.meal);if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(n)bits.push(n+(n===1?' person':' people'));lis[i].querySelector('b').textContent=nice(k);lis[i].querySelector('small').textContent=bits.join(', ');lis[i].querySelector('strong').textContent=line(k)?'$'+line(k):'';});}
+  var lis=selBox.querySelectorAll('li:not(.mo-empty)');ks.forEach(function(k,i){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(x.kind==='meat'&&x.dish)bits.push(x.dish);if(n)bits.push(n+(n===1?' person':' people'));lis[i].querySelector('b').textContent=nice(k);lis[i].querySelector('small').textContent=bits.join(', ');lis[i].querySelector('strong').textContent=line(k)?'$'+line(k):'';});}
  drawCal();drawDays();
  o.upd=total;
  o.check=function(){var ks=Object.keys(sel).sort();if(!ks.length){msg(dli,'Please pick at least one day.');return dli;}msg(dli,'');var bad=null;
-  ks.forEach(function(k){var s=sel[k],c=days.querySelector('[data-day="'+k+'"]');var ok=s.meal&&s.kind&&s.dish&&(parseInt(s.n,10)>0);var m=c.querySelector('.mo-msg');if(!ok){if(!m){m=document.createElement('div');m.className='mo-msg';c.appendChild(m);}m.textContent='Please choose lunch or dinner, the menu, a dish and the number of people.';bad=bad||c;}else if(m)m.remove();});
+  ks.forEach(function(k){var s=sel[k],c=days.querySelector('[data-day="'+k+'"]');var ok=s.kind&&(s.kind==='veg'||s.dish)&&(parseInt(s.n,10)>0);var m=c.querySelector('.mo-msg');if(!ok){if(!m){m=document.createElement('div');m.className='mo-msg';c.appendChild(m);}m.textContent=s.kind==='meat'&&!s.dish&&parseInt(s.n,10)>0?'Please choose a preferred main dish.':'Please choose Meat & Fish or Vegetarian and the number of people.';bad=bad||c;}else if(m)m.remove();});
   if(bad)return bad;
   fill(1);return null;};
- function done(){var ks=Object.keys(sel);return ks.length&&ks.every(function(k){var s=sel[k];return s.meal&&s.kind&&s.dish&&parseInt(s.n,10)>0;});}
+ function done(){var ks=Object.keys(sel);return ks.length&&ks.every(function(k){var s=sel[k];return s.kind&&(s.kind==='veg'||s.dish)&&parseInt(s.n,10)>0;});}
  function fill(final){var ks=Object.keys(sel).sort();if(!ks.length)return;
   var k0=ks[0],s0=sel[k0],p=k0.split('-');
   setVal(dli.querySelector('input[id^="day_"]'),String(+p[2]));setVal(dli.querySelector('input[id^="month_"]'),String(+p[1]));setVal(dli.querySelector('input[id^="year_"]'),p[0]);
-  setRadio(typeLi,s0.kind==='veg'?/vegetarian/i:/meat/i);setRadio(mealLi,new RegExp(s0.meal,'i'));
-  var li0=s0.kind==='veg'?vegLi:meatLi;DISH[s0.kind].forEach(function(x){if(x.v===s0.dish){if(!x.r.checked){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}}});
-  var all=0,t=0,lines=[];ks.forEach(function(k){var s=sel[k],n=parseInt(s.n,10);all+=n;t+=line(k);var dt=(DISH[s.kind].filter(function(x){return x.v===s.dish;})[0]||{}).t||s.dish;lines.push('- '+nice(k)+': '+s.meal+', '+(s.kind==='veg'?'Vegetarian':'Meat & Fish')+', '+dt+', '+n+(n===1?' person':' people')+' ($'+line(k)+')');});
+  setRadio(typeLi,s0.kind==='veg'?/vegetarian/i:/meat/i);
+  var li0=s0.kind==='veg'?vegLi:meatLi;var mre=(MAINS.filter(function(m){return m[0]===s0.dish;})[0]||[])[1];DISH[s0.kind].forEach(function(x){if(mre&&s0.kind==='meat'&&mre.test(x.t)){if(!x.r.checked){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}}});
+  var all=0,t=0,lines=[];ks.forEach(function(k){var s=sel[k],n=parseInt(s.n,10);all+=n;t+=line(k);lines.push('- '+nice(k)+': '+(s.kind==='veg'?'Vegetarian':'Meat & Fish'+(s.dish?', '+s.dish:''))+', '+n+(n===1?' person':' people')+' ($'+line(k)+')');});
   setVal(peopleLi&&peopleLi.querySelector('input'),String(all));
   var na=notesLi&&notesLi.querySelector('textarea,input');if(na&&final){var own=na.value.replace(/^ORDER BY DAY[\s\S]*?\nTotal \$\d+\n*/,'');na.value='ORDER BY DAY\n'+lines.join('\n')+'\nTotal $'+t+'\n'+(own?'\n'+own:'');}
   setVal(totIn,String(t));}
