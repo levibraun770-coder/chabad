@@ -1067,3 +1067,25 @@ html body.cco_body .cob-page.cob-policy .cob-shell .cob-policy-grid .cob-policy-
 #BodyContainer form:has(#comment) :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
 /* 2b. Jewish Bologna card titles dark (stronger) */
 html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3,html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a,html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a:is(:link,:visited,:hover){color:#1f2a44!important}
+
+/* ===== 24 Dec 2026 batch 2 (approved by Levi 15:51 and 16:17). Rollback: delete this block. ===== */
+/* A. Ask the Rabbi form: one column like Contact Us, same-size boxes, no grey header bars, full-width button */
+html body.cco_body:has(#AskTheRabbi_Div) #co_body_container{box-sizing:border-box!important;width:100%!important;max-width:860px!important;margin:0 auto!important;float:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) .ask_the_rabbi{box-sizing:border-box!important;width:100%!important;max-width:none!important;float:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) :is(div,section):has(> .b_header){background:#fffdf9!important;border:1px solid #dfd0c0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;margin:0 0 24px!important}
+html body.cco_body:has(#AskTheRabbi_Div) .b_header{background:transparent!important;border:0!important;color:#1f2a44!important;font:700 24px/1.25 "Playfair Display",Georgia,"Times New Roman",serif!important;text-transform:none!important;letter-spacing:0!important;padding:18px 22px 0!important;height:auto!important}
+html body.cco_body:has(#AskTheRabbi_Div) :is(div,section):has(> .b_header):has(#AskTheRabbi_Div) > .b_header{display:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div{box-sizing:border-box!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 22px 22px!important;margin:0!important;width:100%!important;max-width:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(.bs-container,.bs-row,#InputFieldsArea,#AskCell,.col-sm-6,[class*="col-"]){box-sizing:border-box!important;width:100%!important;max-width:none!important;float:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(input[type="text"],input[type="email"],textarea){box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:48px!important;padding:10px 12px!important;border:1px solid #dfd0c0!important;border-radius:12px!important;background:#fff!important;font:16px/1.4 Muli,Arial,sans-serif!important;color:#173b45!important;margin:0 0 12px!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div textarea{height:160px!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(label,.co_global_label){display:block!important;color:#333!important;font:700 15px/1.4 Arial,sans-serif!important;margin:0 0 6px!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div .ATR_text,html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div .ATR_text *{display:block!important;text-align:left!important;font:15px/1.5 Arial,sans-serif!important;color:#434c59!important;margin:0 0 12px!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div .ATR_text a{display:inline!important;color:#81293e!important;text-decoration:underline!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(button,input[type="submit"],input[type="button"]){display:block!important;box-sizing:border-box!important;width:100%!important;min-height:51px!important;margin:6px 0 12px!important;border:0!important;border-radius:10px!important;background:#81293e!important;color:#fff!important;font:700 16px/1 Arial,sans-serif!important;text-transform:none!important;float:none!important}
+html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(button,input[type="submit"],input[type="button"]):is(:hover,:focus-visible){background:#6a2030!important}
+/* B. Home "I would like to..." band: cream instead of grey */
+html body.cco_body .hp-row:has(.icon-updates),html body.cco_body .hp-row .icon-updates,html body.cco_body .hp-row .icon-updates>.wrapper,html body.cco_body .hp-row .icon-updates .widget_content{background:#faf6ee!important;background-color:#faf6ee!important}
+/* C. Footer Facebook, WhatsApp and Instagram icons: bigger and cream */
+html body.cco_body #footer .cs-f-social-icons a.fa{font-size:28px!important;line-height:1!important;color:#faf6ee!important;margin:0 10px!important;padding:6px!important;opacity:1!important}
+html body.cco_body #footer .cs-f-social-icons a.fa:is(:hover,:focus-visible){color:#fff!important}
