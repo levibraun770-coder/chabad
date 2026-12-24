@@ -39,7 +39,7 @@ function phone(li){if(!li||li.querySelector('.mo-cc'))return null;var inp=li.que
 var MULTI=/mopreview/i.test(location.href);
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fffdf9;padding:12px;margin-top:10px;max-width:420px}'+
+var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fffdf9;padding:12px;margin-top:10px;box-sizing:border-box;width:100%}'+
  P+' .mo-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font:700 16px/1.3 Arial,sans-serif;color:#173b45}'+
  P+' .mo-cal-head button{width:40px;height:40px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:700 18px Arial,sans-serif;color:#81293e;cursor:pointer}'+
  P+' .mo-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}'+
