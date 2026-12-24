@@ -183,8 +183,10 @@ if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUT
 }
 }catch(e){}finally{busy=false;}
 }
-fix();
-var tq=0;new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=0;fix();},120);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* No page-wide watcher: it re-ran on every change while scrolling on phones (Levi: "As I'm scrolling down the page starts jumping").
+   Run a few times while the page settles, then only after a tap or a change in the form. */
+var runs=0;(function settle(){fix();if(++runs<16)setTimeout(settle,500);})();
+['click','change','input'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(fix,60);},true);});
 /* Phones: the fixed bottom bar (item count and Review) jumps around while the keyboard is open, so it is hidden while a box is being typed in. */
 function bar(){var a=document.querySelector('a[href="#kp-summary"]');var el=a;while(el&&el!==document.body){if(getComputedStyle(el).position==='fixed')return el;el=el.parentElement;}return null;}
 function typing(t){return t&&f.contains(t)&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/checkbox|radio|submit|button|hidden/.test(t.type)));}
