@@ -52,21 +52,29 @@ var code=null,disc=null;
 form.querySelectorAll('li').forEach(function(li){var lb=li.querySelector('label');if(!lb)return;var t=lb.textContent.replace(/\s+/g,' ').trim();
 if(/^Local community code/.test(t))code={li:li,inp:li.querySelector('input')};
 if(/^Local discount/.test(t))disc={li:li,inp:li.querySelector('input')};});
-var cmsg=null,dline=null;
+var cmsg=null,dline=null,W={};
 if(code&&code.inp&&disc&&disc.inp){
 disc.li.classList.add('km-off');
 var note=document.createElement('div');note.className='km-local';
-note.innerHTML='<b>Part of our Bologna community?</b> Ask us for your local code, and 20% comes off your order.';
+var PV=/promo-preview/.test(location.search+location.hash);
+var W=PV?{note:'<b>Members of Kosher Club:</b> ask us for your promo code.',label:'Promo code (optional)',line:'Promo code',ok:'Promo code applied.',bad:'That promo code doesn\u2019t match. Please check it with us.'}
+:{note:'<b>Part of our Bologna community?</b> Ask us for your local code, and 20% comes off your order.',label:'',line:'Local community discount (20%)',ok:'Code applied: 20% off.',bad:'That code doesn\u2019t match. Please check it with us.'};
+note.innerHTML=W.note;if(W.label){var cl=code.li.querySelector('label');if(cl)cl.textContent=W.label;}
 code.li.classList.add('km-code');
 box.parentNode.insertBefore(note,box.nextSibling);note.parentNode.insertBefore(code.li,note.nextSibling);
 code.inp.setAttribute('autocomplete','off');code.inp.setAttribute('autocapitalize','characters');code.inp.setAttribute('placeholder','Enter your code');
 cmsg=document.createElement('div');cmsg.className='km-cmsg';code.li.appendChild(cmsg);
 dline=document.createElement('li');dline.className='km-d';
-var later=function(){setTimeout(draw,60);setTimeout(draw,400);};
+var later=function(){setTimeout(draw,60);setTimeout(draw,400);setTimeout(draw,1000);};
 code.inp.addEventListener('input',function(){var v=code.inp.value.toUpperCase().replace(/\s+/g,'');if(v!==code.inp.value)code.inp.value=v;later();});
 ['keyup','change','blur'].forEach(function(ev){code.inp.addEventListener(ev,later);});
 }
-function localOn(){return !!(disc&&disc.li&&getComputedStyle(disc.li).display!=='none'&&code&&code.inp.value);}
+/* The code counts only when ChabadOne's own Total (the amount charged) is below the cuts total, so a wrong code never shows as applied. */
+var cTot=null;form.querySelectorAll('li').forEach(function(li){if(cTot||li.closest('.km-sel'))return;var lb=li.querySelector('label');if(lb&&lb.textContent.replace(/\s+/g,' ').trim()==='Total')cTot=li;});
+function chargeNow(){if(!cTot)return null;var m=cTot.textContent.replace(/,/g,'').match(/\$\s*(-?\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):null;}
+var curTot=0;
+function localOn(){if(!(disc&&code&&code.inp.value&&curTot>0))return false;var c=chargeNow();return c!==null&&c<curTot-0.005;}
+if(cTot&&code&&disc&&window.MutationObserver){new MutationObserver(function(){setTimeout(draw,30);}).observe(cTot,{childList:true,subtree:true,characterData:true});}
 function fire(el){['input','keyup','change','blur'].forEach(function(ev){el.dispatchEvent(new Event(ev,{bubbles:true}));});}
 function set(c,n){if(n>c.max){n=c.max;}if(0>n){n=0;}c.sel.selectedIndex=n;c.sel.dispatchEvent(new Event('change',{bubbles:true}));draw();}
 function money(n){return '$'+n.toFixed(2);}
@@ -83,10 +91,10 @@ if(q>0){tot+=q*c.price;if(c.kg){kg+=q;}items.push([c.name+(c.kg?' · '+q+' kg':'
 var ul=box.querySelector('ul');ul.innerHTML='';
 if(!items.length){var e=document.createElement('li');e.className='km-e';e.textContent='No cuts selected yet.';ul.appendChild(e);}
 items.forEach(function(x){var li=document.createElement('li');var a=document.createElement('span');a.textContent=x[0];var b=document.createElement('span');b.textContent=x[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
-var off=0;
+var off=0;curTot=tot;
 if(disc&&disc.inp){var d=Math.round(tot*20)/100;var want=d?'-'+d.toFixed(2):'0';if(disc.inp.value!==want){disc.inp.value=want;fire(disc.inp);}
-if(localOn()&&d>0){off=d;dline.innerHTML='';var a=document.createElement('span');a.textContent='Local community discount (20%)';var b=document.createElement('span');b.textContent='−'+money(d);dline.appendChild(a);dline.appendChild(b);ul.appendChild(dline);}
-if(cmsg){cmsg.className='km-cmsg';cmsg.textContent='';if(code.inp.value){if(localOn()){cmsg.textContent='Code applied: 20% off.';cmsg.className='km-cmsg ok';}else{cmsg.textContent='That code doesn\u2019t match. Please check it with us.';}}}}
+if(localOn()&&d>0){off=d;dline.innerHTML='';var a=document.createElement('span');a.textContent=W.line;var b=document.createElement('span');b.textContent='−'+money(d);dline.appendChild(a);dline.appendChild(b);ul.appendChild(dline);}
+if(cmsg){cmsg.className='km-cmsg';cmsg.textContent='';if(code.inp.value){if(localOn()){cmsg.textContent=W.ok;cmsg.className='km-cmsg ok';}else{cmsg.textContent=W.bad;}}}}
 box.querySelector('strong').textContent=money(tot-off);bar.querySelector('strong').textContent=money(tot-off);
 bar.querySelector('small').textContent=items.length?items.length+(items.length>1?' items':' item')+(kg?' · '+kg+' kg':''):'No cuts selected';
 }
