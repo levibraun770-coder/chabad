@@ -105,13 +105,13 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
    bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page,
    and the spam-trap field and the repeated pickup paragraph stay hidden. Notes (optional) sits right under Phone Number,
    and the form's own news checkbox sits plainly just above Submit (the extra copy is hidden). Fields stay in the form.
-   Wording stays as Levi approved ("confirm prices and availability"). Lives here because this file already loads
+   Matches the page whatever its "... confirmed by Chabad" wording says (the start check broke when that wording changed). Lives here because this file already loads
    on every page from the ChabadOne footer. Remove this block to roll back. */
 (function(){
 var tries=0;
 function start(){
 var f=null;
-if(document.body){document.querySelectorAll('form').forEach(function(x){if(f)return;var h=x.querySelector('h2');if(h&&h.textContent.trim()==='Choose your products'&&x.textContent.indexOf('Prices confirmed by Chabad')>-1)f=x;});}
+if(document.body){document.querySelectorAll('form').forEach(function(x){if(f)return;var h=x.querySelector('h2');if(h&&h.textContent.trim()==='Choose your products'&&/confirmed by Chabad/.test(x.textContent))f=x;});}
 if(!f||!f.querySelector('button')){if(++tries<80)setTimeout(start,500);return;}
 var busy=false;
 function nativeBox(){var r=null;f.querySelectorAll('input[type=checkbox]').forEach(function(cb){if(r||cb.id==='kp4-cb'||cb.id==='kp-news-cb')return;var row=cb.closest('li');if(row&&row.textContent.indexOf('receive news')>-1)r=cb;});return r;}
