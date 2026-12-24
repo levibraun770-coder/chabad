@@ -1061,7 +1061,7 @@ body.cco_body #footer :is(.footer-city-state,.footer-country,.footer-address){co
 /* 3. Jewish Life: card buttons stretch across the card, like Visitor Info and Jewish Holidays */
 html body.cco_body .cob-native .cob-shell .cob-grid:has(> a.cob-card[href*="7259959"]):has(> a.cob-card[href*="7459103"]) a.cob-card .cob-link{display:block!important;text-align:center!important;width:auto!important}
 /* 4. Payment & Refund Policy: every card heading in the dark title style */
-html body .cob-page:has(.cob-policy-text) h2,html body .cob-page:has(.cob-policy-text) h2 *{font:700 24px/1.25 "Playfair Display",Georgia,"Times New Roman",serif!important;color:#1f2a44!important;letter-spacing:0!important;text-transform:none!important}
+html body.cco_body .cob-page.cob-policy .cob-shell .cob-policy-grid .cob-policy-card h2,html body.cco_body .cob-page.cob-policy .cob-shell .cob-policy-grid .cob-policy-card h2 *{font:700 24px/1.25 "Playfair Display",Georgia,"Times New Roman",serif!important;color:#1f2a44!important;letter-spacing:0!important;text-transform:none!important}
 /* 5. Contact Us: hint words in grey, so they don't look typed in */
 #BodyContainer form:has(#comment) :is(input,textarea)::placeholder{color:#8d8588!important;opacity:1!important}
 #BodyContainer form:has(#comment) :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
