@@ -68,15 +68,16 @@ draw();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
 
-/* Kosher Products request page (chabadbologna.com/7783678, form 7783678 only). Added 24 Dec 2026, asked by Levi:
+/* Kosher Products request page (chabadbologna.com/7783678 only: the form whose heading is "Choose your products"). Added 24 Dec 2026, asked by Levi:
    bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page.
    Wording stays as Levi approved ("confirm prices and availability"). Lives here because this file already loads
    on every page from the ChabadOne footer. Remove this block to roll back. */
 (function(){
 var tries=0;
 function start(){
-var f=document.getElementById('7783678');
-if(!document.body||!f||!f.querySelector('button')){if(++tries<80)setTimeout(start,500);return;}
+var f=null;
+if(document.body){document.querySelectorAll('form').forEach(function(x){if(f)return;var h=x.querySelector('h2');if(h&&h.textContent.trim()==='Choose your products'&&x.textContent.indexOf('Prices confirmed by Chabad')>-1)f=x;});}
+if(!f||!f.querySelector('button')){if(++tries<80)setTimeout(start,500);return;}
 var busy=false;
 function nativeBox(){var r=null;f.querySelectorAll('input[type=checkbox]').forEach(function(cb){if(r||cb.id==='kp4-cb'||cb.id==='kp-news-cb')return;var row=cb.closest('li');if(row&&row.textContent.indexOf('receive news')>-1)r=cb;});return r;}
 function isPrint(el){
