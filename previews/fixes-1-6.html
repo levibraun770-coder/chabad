@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview only: website fixes 1 to 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4dc;font-family:Mulish,Arial,sans-serif;color:#2e2526;padding:14px}
+.row{background:#fff;border-radius:14px;padding:12px 12px 14px;margin:0 0 14px;border:1px solid #d8cfc2}
+.row h2{font:700 15px Mulish,Arial;color:#5b0017;margin:0 0 4px}
+.row p.what{font:400 13px/1.45 Mulish;margin:0 0 10px;color:#3d3436}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{font:700 11px Mulish;letter-spacing:.6px;text-transform:uppercase;color:#8a7f80;margin:0 0 5px}
+.lab.after{color:#2e7d4f}
+.ph{background:#f8f3ec;border:1px solid #e3d9cc;border-radius:12px;padding:10px;min-height:100%}
+/* footer */
+.foot{background:#602033;border-top:3px solid #e89a52;border-radius:8px;padding:14px 8px;text-align:center}
+.foot .t{font:700 12px Mulish;color:#e89a52;letter-spacing:.4px;margin-bottom:5px}
+.foot .a{font:400 12px/1.5 Mulish}
+.foot .a.old{color:#9a8a8e}.foot .a.new{color:#fff4e7}
+.foot .p{color:#fff4e7}
+/* cards */
+.card{background:#fff;border:1px solid #eadfd2;border-radius:12px;padding:10px 10px 11px;margin:0 0 8px}
+.card h3.serif{font:700 15px Georgia,"Times New Roman",serif;color:#1f2a44;margin:0 0 4px}
+.card h3.sans{font:700 13px Mulish;color:#83293d;margin:0 0 4px}
+.card p{font:400 11.5px/1.45 Mulish;color:#4b4547;margin:0 0 8px}
+.btn{display:block;background:#83293d;color:#fff;border-radius:8px;text-align:center;font:600 11.5px Mulish;padding:8px 6px}
+.btn.short{display:inline-block;padding:7px 10px}
+/* contact */
+.f label{display:block;font:700 11px Mulish;color:#333;margin:0 0 3px}
+.box{background:#fff;border:1px solid #dfd0c0;border-radius:8px;padding:7px 8px;font:400 12px Arial;margin:0 0 7px}
+.box.dark{color:#173b45}.box.hint{color:#8d8588}
+/* address */
+.url{font:400 11px/1.5 monospace;background:#fff;border:1px solid #e3d9cc;border-radius:6px;padding:6px;word-break:break-all;color:#1a4fa0}
+.tab{font:600 11.5px Mulish;background:#fff;border:1px solid #e3d9cc;border-radius:6px 6px 0 0;padding:5px 7px;margin:0 0 8px;color:#333}
+.note{font:400 11px/1.45 Mulish;color:#5d5557;margin:6px 0 0}
+</style></head><body>
+
+<div class="row"><h2>1. Footer, every page</h2><p class="what">The address line turns cream, the same color as the phone number.</p>
+<div class="pair"><div><div class="lab">Now</div><div class="foot"><div class="t">CHABAD OF BOLOGNA</div><div class="a old">Bologna, 40138<br>Italy | <span class="p">+39 349 834 7528</span></div></div></div>
+<div><div class="lab after">After</div><div class="foot"><div class="t">CHABAD OF BOLOGNA</div><div class="a new">Bologna, 40138<br>Italy | <span class="p">+39 349 834 7528</span></div></div></div></div></div>
+
+<div class="row"><h2>2. Jewish Bologna</h2><p class="what">Each card gets the dark title and a full-width wine "Open map" button, like Visitor Info.</p>
+<div class="pair"><div><div class="lab">Now</div><div class="ph"><div class="card"><h3 class="sans">Synagogue</h3><p>Via Mario Finzi 2</p></div><div class="card"><h3 class="sans">Jewish Museum</h3><p>Via Valdonica 1/5</p></div></div></div>
+<div><div class="lab after">After</div><div class="ph"><div class="card"><h3 class="serif">Synagogue</h3><p>Via Mario Finzi 2</p><span class="btn">Open map →</span></div><div class="card"><h3 class="serif">Jewish Museum</h3><p>Via Valdonica 1/5</p><span class="btn">Open map →</span></div></div></div></div></div>
+
+<div class="row"><h2>3. Jewish Life</h2><p class="what">The card buttons stretch across the card, like Visitor Info and Jewish Holidays.</p>
+<div class="pair"><div><div class="lab">Now</div><div class="ph"><div class="card"><h3 class="serif">Jewish Classes</h3><p>Explore Torah classes, discussions, and learning.</p><span class="btn short">View classes →</span></div></div></div>
+<div><div class="lab after">After</div><div class="ph"><div class="card"><h3 class="serif">Jewish Classes</h3><p>Explore Torah classes, discussions, and learning.</p><span class="btn">View classes →</span></div></div></div></div></div>
+
+<div class="row"><h2>4. Payment &amp; Refund Policy</h2><p class="what">All six headings use the dark title style, and the page name drops the word "page" (tab and Google).</p>
+<div class="pair"><div><div class="lab">Now</div><div class="ph"><div class="tab">Payment &amp; Refund Policy page</div><div class="card"><h3 class="sans">Donations</h3><p>Donations are generally non-refundable…</p></div><div class="card"><h3 class="serif">Contact</h3><p>For cancellations, refund requests…</p></div></div></div>
+<div><div class="lab after">After</div><div class="ph"><div class="tab">Payment &amp; Refund Policy</div><div class="card"><h3 class="serif">Donations</h3><p>Donations are generally non-refundable…</p></div><div class="card"><h3 class="serif">Contact</h3><p>For cancellations, refund requests…</p></div></div></div></div></div>
+
+<div class="row"><h2>5. Contact Us</h2><p class="what">The hint words in the Name and Email boxes turn grey, like "Message", so they don't look typed in.</p>
+<div class="pair"><div><div class="lab">Now</div><div class="ph f"><label>First Name</label><div class="box dark">First Name</div><label>Email Address</label><div class="box dark">Email Address</div><label>Message</label><div class="box hint">Message</div></div></div>
+<div><div class="lab after">After</div><div class="ph f"><label>First Name</label><div class="box hint">First Name</div><label>Email Address</label><div class="box hint">Email Address</div><label>Message</label><div class="box hint">Message</div></div></div></div></div>
+
+<div class="row"><h2>6. Accommodations address</h2><p class="what">I'd retype the page name in ChabadOne so the address gets its space back.</p>
+<div class="pair"><div><div class="lab">Now</div><div class="url">chabadbologna.com/…/7430156/jewish/<b>Accommodationsin-Bologna</b>.htm</div></div>
+<div><div class="lab after">After</div><div class="url">chabadbologna.com/…/7430156/jewish/<b>Accommodations-in-Bologna</b>.htm</div></div></div>
+<p class="note">Old links keep working: the site finds the page by its number (7430156), not the words. Google may show the old address for a few weeks before it updates.</p></div>
+
+</body></html>
