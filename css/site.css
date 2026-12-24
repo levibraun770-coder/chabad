@@ -1043,3 +1043,8 @@ form.userform-form[id="7418288"] :is(.form-radio-other-input,.form-checkbox-othe
 #BodyContainer form:has(#comment) :is(button,input[type="submit"]){width:100%!important;min-height:51px!important;border:0!important;border-radius:10px!important;background:#81293e!important;color:#fff!important;font:700 16px/1.2 Muli,Arial,sans-serif!important;text-transform:none!important;box-shadow:none!important;float:none!important}
 #BodyContainer form:has(#comment) :has(> :is(button,input[type="submit"])){float:none!important;display:block!important;width:100%!important;text-align:left!important}
 #BodyContainer form:has(#comment) input[type="checkbox"]+label,#BodyContainer form:has(#comment) label:has(+input[type="checkbox"]){font:400 15px/1.45 Muli,Arial,sans-serif!important;color:#333!important}
+#BodyContainer form:has(#comment) :has(> textarea){float:none!important;display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-right:0!important;margin-right:0!important}
+#BodyContainer form:has(#comment) textarea{min-width:0!important;display:block!important}
+#BodyContainer form:has(#comment) *{max-width:100%;box-sizing:border-box}
+#BodyContainer form:has(#comment) :is(button,input[type="submit"]){margin-top:20px!important}
+#BodyContainer form:has(#comment) input[type="checkbox"]{accent-color:#81293e!important;width:18px!important;height:18px!important;margin:2px 9px 0 0!important;vertical-align:top!important}
