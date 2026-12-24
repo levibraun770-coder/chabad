@@ -7,18 +7,16 @@
   var QA = [
     {q:'When is Friday night dinner?', a:'Kabbalat Shabbat is at 19:00 and dinner is at 19:30 at the Chabad House. Please reserve by Tuesday night.', l:[['Reserve Friday dinner', B+'/templates/articlecco_cdo/aid/7418288/jewish/Friday-Night-Dinner.htm']]},
     {q:'Where are Shabbat morning services?', a:'Usually at the historic Synagogue of Bologna, Via Mario Finzi 2. Shacharit is at 09:15 and lunch is at 12:00.', l:[['Shabbat info', B+'/templates/articlecco_cdo/aid/7459103/jewish/Shabbat-Info.htm']]},
-    {q:'Is there a minyan?', a:'We don\u2019t have a regular minyan, including on Shabbat. Feel free to ask us on WhatsApp.', l:[['WhatsApp us', 'https://wa.me/393498347528']]},
+    {q:'Is there a minyan?', a:'We don\u2019t have a regular minyan, including on Shabbat. Feel free to reach out on WhatsApp.', l:[['WhatsApp us', 'https://wa.me/393498347528']]},
     {q:'When does Shabbat start?', a:'Candle lighting and other times for Bologna are on our Zmanim page.', l:[['See times', B+'/calendar/zmanim_cdo/aid/143790/jewish/Zmanim-Halachic-Times.htm']]},
-    {q:'Where is Chabad of Bologna?', a:'In the Cirenaica neighborhood, about a 10 minute walk from Porta San Vitale.', l:[['Open map', 'https://maps.app.goo.gl/uakN2onifroC4yFQ6?g_st=ac']]},
+    {q:'Where is Chabad of Bologna?', a:'In the Cirenaica neighborhood, about a 10 minute walk from Porta San Vitale.', l:[['Neighborhood map', 'https://maps.app.goo.gl/uakN2onifroC4yFQ6?g_st=ac']]},
     {q:'Can I visit the Chabad House?', a:'We\u2019d love to meet you! Send us a message before you come, so we can make sure we\u2019re here and share our exact location.', l:[['WhatsApp us', 'https://wa.me/393498347528']]},
     {q:'Can I order kosher meals?', a:'You can order weekday meals for pickup at Chabad at 19:00. Please order at least 3 days ahead, and we\u2019ll confirm your order on WhatsApp. The Shabbat package isn\u2019t available right now.', l:[['Kosher meals', B+'/templates/articlecco_cdo/aid/7429470/jewish/Kosher-Meals.htm']]},
     {q:'Can I buy kosher products?', a:'Choose your items on the Kosher Products page and send the order. We\u2019ll confirm prices, availability and a pickup time. You don\u2019t pay online, and you pick up your order at Chabad.', l:[['Kosher products', B+'/templates/articlecco_cdo/aid/7783678/jewish/Kosher-Products.htm']]},
     {q:'Are there kosher restaurants in Bologna?', a:'There are no kosher restaurants in Bologna. You can order kosher meals and kosher products from us. Please order meals at least 3 days ahead.', l:[['Kosher meals', B+'/templates/articlecco_cdo/aid/7429470/jewish/Kosher-Meals.htm'], ['Kosher products', B+'/templates/articlecco_cdo/aid/7783678/jewish/Kosher-Products.htm']]},
     {q:'Is there a mikvah?', a:'Yes, by appointment. Please contact Mrs. Menucha Braun at least three days ahead.', l:[['Arrange', 'https://wa.me/393803958911']]},
-    {q:'Are there classes for students?', a:'Sushi and Study meets Tuesdays at 20:00 for university students.', l:[['Student Portal', B+'/templates/articlecco_cdo/aid/7482391/jewish/Student-Portal.htm']]},
-    {q:'Can I learn one-on-one?', a:'Yes. Pick a topic and a time that suits you, and we\u2019ll set up a session.', l:[['Ask about classes', B+'/contact']]},
     {q:'Where can I stay?', a:'We suggest areas within walking distance.', l:[['Plan your stay', B+'/templates/articlecco_cdo/aid/7430156/jewish/Accommodations-in-Bologna.htm']]},
-    {q:'How do I contact you?', a:'Send us a WhatsApp message, or ask the Rabbi online.', l:[['WhatsApp us', 'https://wa.me/393498347528'], ['Ask the Rabbi', B+'/asktherabbi/default_cdo/jewish/Ask-the-Rabbi.htm']]}
+    {q:'How do I contact you?', a:'Send us a WhatsApp message, or contact us online.', l:[['WhatsApp us', 'https://wa.me/393498347528'], ['contact us', B+'/tools/feedback.asp']]}
   ];
   var css = ''
   + '#cbqh,#cbqh *{box-sizing:border-box}'
@@ -75,7 +73,7 @@
       });
       list.appendChild(q);list.appendChild(a);
     });
-    var foot=el('div','qh-foot');foot.appendChild(el('span',null,'Didn\u2019t find it?'));
+    var foot=el('div','qh-foot');foot.appendChild(el('span',null,'can\u2019t find your answer?'));
     var wa=el('a','qh-wa','Message us on WhatsApp');wa.href='https://wa.me/393498347528';wa.target='_blank';wa.rel='noopener';foot.appendChild(wa);
     panel.appendChild(head);panel.appendChild(list);panel.appendChild(foot);
     var open=el('button','qh-open');open.type='button';open.setAttribute('aria-controls','cbqh-panel');open.setAttribute('aria-expanded','false');open.setAttribute('aria-label','Questions? Ask here');
