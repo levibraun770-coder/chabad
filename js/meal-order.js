@@ -1,7 +1,7 @@
 /* Private weekday meal order form (ChabadOne form 7419841), simple version. Approved by Levi 24 Dec 2026.
    Loaded only by the form's own HTML block. Prices: meat or fish $55, vegetarian $40 per person.
    - Adds "Lunch or dinner?" (firm) and "How many people?" and writes both, with the total, at the top of Notes on submit.
-   - Date: Friday, Saturday and dates less than 72 hours ahead are refused with a message.
+   - Date: Friday and Saturday are refused with a message. The 72-hour notice is text only (Levi, 24 Dec).
    - Menu: only the chosen menu shows; the dish is a preference, not a guarantee.
    - Total: people x price goes into the "Order total" amount box (Other), so ChabadOne charges it.
    - Phone: a country code list in front of the phone box (Italy +39 first), added to the number on submit.
@@ -20,7 +20,7 @@ function msg(li,text){if(!li)return;var m=li.querySelector('.mo-msg');if(!m){m=d
 function setLabel(li,t){var l=li&&lab(li);if(!l)return;var star=l.querySelector('.form-required');l.textContent=t+' ';if(star)l.appendChild(star);}
 function setSub(li,t){var s=li&&li.querySelector('.form-sub-label,.form-description,.form-sub-label-container span');if(s)s.textContent=t;}
 function dateOf(li){var d=li.querySelector('input[id^="day_"]'),m=li.querySelector('input[id^="month_"]'),y=li.querySelector('input[id^="year_"]');if(!d||!m||!y)return null;var dd=+d.value,mm=+m.value,yy=+y.value;if(!dd||!mm||!yy)return null;return new Date(yy,mm-1,dd,12,0,0);}
-function checkDate(li){var dt=dateOf(li);if(!dt){msg(li,'');return false;}var wd=dt.getDay();if(wd===5||wd===6){msg(li,'We prepare meals Sunday to Thursday only. Please pick another day.');return false;}var earliest=new Date();earliest.setHours(0,0,0,0);earliest.setDate(earliest.getDate()+3);var day=new Date(dt);day.setHours(0,0,0,0);if(day<earliest){msg(li,'Please order at least 72 hours ahead. Pick a later day.');return false;}msg(li,'');return true;}
+function checkDate(li){var dt=dateOf(li);if(!dt){msg(li,'');return false;}var wd=dt.getDay();if(wd===5||wd===6){msg(li,'We prepare meals Sunday to Thursday only. Please pick another day.');return false;}msg(li,'');return true;}
 function kind(typeLi){if(!typeLi)return null;var x=typeLi.querySelector('input[type=radio]:checked');if(!x)return null;var t=(x.value||'')+' '+((x.closest('span,div,label')||{}).textContent||'');return /vegetarian/i.test(t)?'veg':'meat';}
 function newRow(ref,html){var li=document.createElement('li');li.className=(ref&&ref.className)||'form-line';li.classList.add('mo-row');li.innerHTML=html;ref.parentNode.insertBefore(li,ref.nextSibling);return li;}
 function pill(name,val){return '<label class="mo-pill" style="display:inline-flex;align-items:center;gap:8px;margin:0 16px 8px 0;font:15px Arial,sans-serif;cursor:pointer"><input type="radio" name="'+name+'" value="'+val+'"> '+val+'</label>';}
@@ -40,7 +40,7 @@ function init(){var f=form();if(!f||f.getAttribute('data-mo'))return false;f.set
  if(typeLi){setLabel(typeLi,'Meat and fish, or vegetarian?');addFields(f,typeLi);}
  if(meatLi){setLabel(meatLi,'Preferred dish');setSub(meatLi,'$55 per person. We will do our best to make this dish, but it is not guaranteed.');}
  if(vegLi){setLabel(vegLi,'Preferred dish');setSub(vegLi,'$40 per person. We will do our best to make this dish, but it is not guaranteed.');}
- if(dli){setSub(dli,'Sunday to Thursday only, at least 72 hours ahead.');['day_','month_','year_'].forEach(function(p){var i=dli.querySelector('input[id^="'+p+'"]');if(i)i.value='';});dli.addEventListener('change',function(){checkDate(dli);},true);dli.addEventListener('input',function(){checkDate(dli);},true);}
+ if(dli){setSub(dli,'Sunday to Thursday only. Please order at least 72 hours ahead.');['day_','month_','year_'].forEach(function(p){var i=dli.querySelector('input[id^="'+p+'"]');if(i)i.value='';});dli.addEventListener('change',function(){checkDate(dli);},true);dli.addEventListener('input',function(){checkDate(dli);},true);}
  var ph=phone(f);
  var upd=function(){menus(f,typeLi,meatLi,vegLi);setTotal(f,typeLi);};f.addEventListener('change',upd);f.addEventListener('input',upd);f.addEventListener('click',function(){setTimeout(upd,0);});upd();
  (f.tagName==='FORM'?f:(f.querySelector('form')||f)).addEventListener('submit',function(e){var bad=null;
