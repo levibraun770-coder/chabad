@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#faf6ee;font-family:Muli,Mulish,Arial,sans-serif;color:#173b45}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+.note{font:700 12px/1.4 Arial;letter-spacing:.5px;text-transform:uppercase;color:#83293d;margin:0 0 6px}
+h1{font:700 32px/1.15 "Playfair Display",Georgia,serif;color:#1f2a44;margin:0 0 8px}
+.lead{color:#434c59;margin:0 0 16px;line-height:1.5}
+.card{background:#fffdf9;border:1px solid #dfd0c0;border-radius:18px;padding:18px}
+h2{font:700 21px/1.2 Georgia,serif;color:#81293e;margin:6px 0 10px}
+label{display:block;font:700 15px/1.4 Arial;color:#333;margin:12px 0 6px}
+.sub{font:400 12px/1.4 Arial;color:#656266;margin:4px 0 0}
+.in{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfd0c0;border-radius:12px;background:#fff;color:#8d8588;font:16px Arial}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.cal{border:1px solid #dfd0c0;border-radius:14px;background:#fff;padding:10px}
+.calh{display:flex;justify-content:space-between;font:700 15px Arial;color:#1f2a44;margin:2px 4px 8px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g b{font:700 11px Arial;color:#656266;padding:4px 0}
+.d{font:15px/36px Arial;border-radius:9px;color:#173b45}
+.d.off{color:#c9bfb6;background:#f3eee8;text-decoration:line-through}
+.d.sel{background:#83293d;color:#fff;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid #83293d;color:#83293d;background:#fcf1f1;border-radius:999px;padding:5px 12px;font:600 13px Arial}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{display:flex;gap:8px;align-items:center;min-height:44px;padding:9px 12px;border:1px solid #dfd0c0;border-radius:12px;background:#fff;font:500 15px Arial}
+.tile.on{border-color:#81293e;background:#fcf1f1;color:#81293e}
+.info{background:#fcf2e7;border-radius:12px;padding:10px 12px;font:14px/1.5 Arial;color:#434c59;margin-top:12px}
+.pay{border:1px dashed #cbb8a6;border-radius:12px;padding:14px;color:#656266;font:14px Arial;text-align:center}
+.btn{display:block;width:100%;min-height:51px;margin-top:16px;border:0;border-radius:10px;background:#81293e;color:#fff;font:700 16px Arial}
+.fine{font:13px/1.5 Arial;color:#656266;text-align:center;margin-top:10px}
+</style></head><body><div class="wrap">
+<p class="note">Private link</p>
+<h1>Weekday Kosher Meals Order</h1>
+<p class="lead">Please complete this after we've confirmed with you on WhatsApp. Orders must be placed at least 72 hours in advance.</p>
+<div class="card">
+<h2>Your details</h2>
+<label>Full name *</label><div class="two"><div class="in">First name</div><div class="in">Last name</div></div>
+<label>Email *</label><div class="in">ex: myname@example.com</div>
+<label>Mobile number *</label><div class="phone"><div class="in" style="color:#173b45">🇮🇹 +39 ▾</div><div class="in">Mobile number</div></div>
+<h2 style="margin-top:20px">Your order</h2>
+<label>Which days? *</label><p class="sub" style="margin:0 0 8px">Sunday to Thursday only. Pick one or more days.</p>
+<div class="cal"><div class="calh"><span>‹</span><span>December 2026</span><span>›</span></div>
+<div class="g"><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b><span class="d out"></span><span class="d out"></span><span class="d off">1</span><span class="d off">2</span><span class="d off">3</span><span class="d off">4</span><span class="d off">5</span><span class="d off">6</span><span class="d off">7</span><span class="d off">8</span><span class="d off">9</span><span class="d off">10</span><span class="d off">11</span><span class="d off">12</span><span class="d off">13</span><span class="d off">14</span><span class="d off">15</span><span class="d off">16</span><span class="d off">17</span><span class="d off">18</span><span class="d off">19</span><span class="d off">20</span><span class="d off">21</span><span class="d off">22</span><span class="d off">23</span><span class="d off">24</span><span class="d off">25</span><span class="d off">26</span><span class="d">27</span><span class="d sel">28</span><span class="d sel">29</span><span class="d">30</span><span class="d">31</span><span class="d out"></span><span class="d out"></span></div></div>
+<div class="chips"><span class="chip">Mon 28 Dec ✕</span><span class="chip">Tue 29 Dec ✕</span></div>
+<label>Preferred meal *</label>
+<div class="tiles"><div class="tile on">◉ Lunch</div><div class="tile">○ Dinner</div></div>
+<p class="sub">This is a preference. We'll do our best, but we can't guarantee it.</p>
+<label>How many people? *</label><div class="in">ex: 2</div>
+<div class="info"><b>Pickup only</b> at Chabad of Bologna. We'll send you the pickup time.</div>
+<label>Notes</label><div class="in" style="min-height:80px">Allergies or anything we should know</div>
+<h2 style="margin-top:20px">Payment</h2>
+<div class="pay">Secure online card payment<br><b>Total: price per meal to be set</b></div>
+<div class="btn" style="line-height:51px;text-align:center">Place my order</div>
+<p class="fine">Your order is confirmed only once you press Place my order.</p>
+</div></div></body></html>
