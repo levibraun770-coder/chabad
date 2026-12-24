@@ -185,3 +185,21 @@ return true;
 function run(){var fs=forms(),ok=false;fs.forEach(function(f){if(fit(f))ok=true;});if(!ok&&++tries<60)setTimeout(run,500);}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
+
+/* Friday Night Dinner (form 7418288), Levi 24 Dec 2026 ("Yes, make it live"): the "Your partnership is more than a donation..."
+   text sits right above "Co-Sponsor Opportunities" instead of below the choices. Only moves the existing block on screen;
+   the form itself is not changed. Remove this block to roll back. */
+(function(){
+var tries=0;
+function li(f,txt){var r=null;f.querySelectorAll('li').forEach(function(x){if(!r&&x.textContent.indexOf(txt)>-1&&!x.querySelector('li'))r=x;});return r;}
+function fix(){
+var f=document.getElementById('7418288');if(!f||f.tagName!=='FORM')return false;
+var p=li(f,'Your partnership is more than a donation'),s=li(f,'Co-Sponsor Opportunities');
+if(!p||!s)return false;
+if(p===s||p.contains(s)||s.contains(p))return true;
+if(p.nextElementSibling!==s&&p.parentNode===s.parentNode)s.parentNode.insertBefore(p,s);
+return true;
+}
+function run(){if(!fix()&&++tries<60)setTimeout(run,500);}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
+})();
