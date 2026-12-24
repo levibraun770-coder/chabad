@@ -1100,7 +1100,7 @@ html body.cco_body .cob-meals-page .cob-meal-card .cob-button{display:block!impo
 
 /* Phone row on Kosher Products, meat order and Seder RSVP: like the camp and Friday Night Dinner forms (Levi 24 Dec):
    "Country code *" and "Mobile number *" above two boxes side by side, no overall "Phone Number" label. */
-form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) .form-line.form-line:has(select.cb-cc) .form-label:not(.form-sub-label){display:none!important}
+form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) li:has(select.cb-cc)>:is(label,.form-label,.form-label-top,.form-label-left):not(.form-sub-label):not(:has(select,input)){display:none!important}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) .form-input.form-input:has(select.cb-cc) .dir_ltr.dir_ltr.dir_ltr{grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important;gap:6px!important;align-items:end!important}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) .form-input.form-input:has(select.cb-cc) .form-sub-label-container.form-sub-label-container{display:flex!important;flex-direction:column-reverse!important;gap:7px!important;width:100%!important}
 form.userform-form:not([data-cb-form]):not([id="7741737"]):not([id="7418288"]) .form-input.form-input:has(select.cb-cc) .form-sub-label.form-sub-label{font:700 15px/1.4 Muli,Arial,sans-serif!important;color:#333!important;margin:0!important;white-space:nowrap!important}
