@@ -36,6 +36,7 @@ function phone(li){if(!li||li.querySelector('.mo-cc'))return null;var inp=li.que
    Each picked day gets a box: Lunch or Dinner, Meat & Fish or Vegetarian, preferred dish, number of people.
    The total adds up every day. On submit the day-by-day order is written at the top of Notes, and the
    form's own fields are filled from it (first day's date and choices, all people, the grand total). */
+var NICE=/mototal/i.test(location.href);
 var MULTI=true; /* live: Levi said "Live" 24 Dec 2026 17:31 UTC */
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -57,6 +58,7 @@ var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fff
  P+' .mo-seg button.mo-on{background:#81293e;border-color:#81293e;color:#fff}'+
  P+' .mo-day select,'+P+' .mo-day input{width:100%!important;min-height:44px!important;box-sizing:border-box!important;border:1px solid #e3d3bf!important;border-radius:10px!important;background:#fff!important;padding:0 12px!important;font:15px Arial,sans-serif!important;margin:0!important}'+
  P+' .mo-step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px}'+P+' .mo-step button{min-height:44px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:700 22px Arial,sans-serif;color:#81293e;cursor:pointer}'+P+' .mo-step input{text-align:center}'+
+ P+' .mo-sel{background:#fcf2e7;border:1px solid #e8dbcc;border-radius:20px;padding:18px;margin:4px 0 0}'+P+' .mo-sel-h{font:700 22px/1.2 Georgia,serif;color:#212e43;margin:0 0 8px}'+P+' .mo-sel ul{list-style:none;margin:0;padding:0}'+P+' .mo-sel li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed #e8dbcc;font:15px/1.4 Arial,sans-serif;color:#212e43}'+P+' .mo-sel li small{display:block;color:#434c59;font-size:13px}'+P+' .mo-sel li.mo-empty{color:#434c59}'+P+' .mo-sel-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font:700 16px Arial,sans-serif;color:#212e43}'+P+' .mo-sel-t strong{font:700 27px Georgia,serif;color:#83293d}'+
  P+' .mo-sub{margin-top:10px;font:600 14px Arial,sans-serif;color:#173b45}';
 function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function nice(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2],12);return WD[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];}
@@ -97,7 +99,15 @@ function multi(f,o){
  function total2(){var ks=Object.keys(sel),t=0;ks.forEach(function(k){t+=line(k);});
   if(totIn&&totIn.value!==(t?String(t):''))setVal(totIn,t?String(t):'');
   if(done())fill();
+  if(NICE){drawSel(ks,t);return;}
   sum.textContent=t?('Total for '+ks.length+(ks.length===1?' day':' days')+': $'+t):'Pick your days above to see your total.';}
+ var selBox=null;
+ function drawSel(ks,t){if(!selBox){selBox=document.createElement('div');selBox.className='mo-sel';sum.parentNode.insertBefore(selBox,sum);sum.style.display='none';var tl=sum.parentNode;Array.prototype.forEach.call(tl.children,function(ch){if(ch!==selBox&&ch!==sum)imp(ch,{display:'none'});});}
+  var h='<div class="mo-sel-h">Your selection</div><ul>';
+  if(!ks.length)h+='<li class="mo-empty">Pick your days above to see your total.</li>';
+  ks.sort().forEach(function(k){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.meal)bits.push(x.meal);if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(n)bits.push(n+(n===1?' person':' people'));h+='<li><span><b></b><small></small></span><strong></strong></li>';});
+  h+='</ul><div class="mo-sel-t"><span>Total</span><strong>$'+t+'</strong></div>';selBox.innerHTML=h;
+  var lis=selBox.querySelectorAll('li:not(.mo-empty)');ks.forEach(function(k,i){var x=sel[k],n=parseInt(x.n,10)||0,bits=[];if(x.meal)bits.push(x.meal);if(x.kind)bits.push(x.kind==='veg'?'Vegetarian':'Meat & Fish');if(n)bits.push(n+(n===1?' person':' people'));lis[i].querySelector('b').textContent=nice(k);lis[i].querySelector('small').textContent=bits.join(', ');lis[i].querySelector('strong').textContent=line(k)?'$'+line(k):'';});}
  drawCal();drawDays();
  o.upd=total;
  o.check=function(){var ks=Object.keys(sel).sort();if(!ks.length){msg(dli,'Please pick at least one day.');return dli;}msg(dli,'');var bad=null;
