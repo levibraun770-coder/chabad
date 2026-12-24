@@ -114,7 +114,7 @@ var f=null;
 if(document.body){document.querySelectorAll('form').forEach(function(x){if(f)return;var h=x.querySelector('h2');if(h&&h.textContent.trim()==='Choose your products'&&/confirmed by Chabad/.test(x.textContent))f=x;});}
 if(!f||!f.querySelector('button')){if(++tries<80)setTimeout(start,500);return;}
 var busy=false;
-function nativeBox(){var r=null;f.querySelectorAll('input[type=checkbox]').forEach(function(cb){if(r||cb.id==='kp4-cb'||cb.id==='kp-news-cb')return;var row=cb.closest('li');if(row&&row.textContent.indexOf('receive news')>-1)r=cb;});return r;}
+function nativeBox(){var r=null;f.querySelectorAll('input[type=checkbox]').forEach(function(cb){if(r||cb.id==='kp4-cb'||cb.id==='kp-news-cb'||cb.closest('.measuring-choices'))return;var row=cb.closest('li');if(row&&row.textContent.indexOf('receive news')>-1)r=cb;});return r;}
 function isPrint(el){
 if(el.children.length)return false;
 var t=(el.textContent||'').trim();
@@ -187,6 +187,9 @@ if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUT
    Run a few times while the page settles, then only after a tap or a change in the form. */
 var runs=0;(function settle(){fix();if(++runs<16)setTimeout(settle,500);})();
 ['click','change','input'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(fix,60);},true);});
+/* A narrow watch on the form only, for a checkbox or row the page adds late. It skips the hidden measuring copies that
+   ChabadOne's form script adds and removes when a phone's address bar shows or hides, which made the page jump. */
+var fq=0;new MutationObserver(function(ms){var real=ms.some(function(m){return [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes)).some(function(n){return n.nodeType===1&&!(n.classList&&n.classList.contains('measuring-choices'));});});if(!real||fq)return;fq=setTimeout(function(){fq=0;fix();},150);}).observe(f,{childList:true,subtree:true});
 /* Phones: the fixed bottom bar (item count and Review) jumps around while the keyboard is open, so it is hidden while a box is being typed in. */
 function bar(){var a=document.querySelector('a[href="#kp-summary"]');var el=a;while(el&&el!==document.body){if(getComputedStyle(el).position==='fixed')return el;el=el.parentElement;}return null;}
 function typing(t){return t&&f.contains(t)&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/checkbox|radio|submit|button|hidden/.test(t.type)));}
