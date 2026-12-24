@@ -217,7 +217,7 @@ s.addEventListener('change',function(){a.value=s.value;a.dispatchEvent(new Event
 a.value=s.value;
 a.style.setProperty('display','none','important');a.tabIndex=-1;
 sub(a,'Country code');
-var p=f.querySelector('input[id$="_phone"]');if(p){sub(p,'Phone number');p.setAttribute('inputmode','tel');
+var p=f.querySelector('input[id$="_phone"]');if(p){sub(p,'Mobile number');p.setAttribute('inputmode','tel');
 /* Phone autofill (Levi, 24 Dec: Android filled only the last digits, the area code went into the hidden Area Code box):
    the visible box asks for the whole number, the list for the country code, the hidden box for nothing. A number that
    arrives with +39 / 0039 in front sets the list and keeps the rest in the box. */
