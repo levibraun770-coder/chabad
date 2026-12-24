@@ -31,6 +31,87 @@ function kind(li){if(!li)return null;var x=li.querySelector('input[type=radio]:c
 function people(li){var i=li&&li.querySelector('input');var n=i?parseInt(i.value,10):0;return n>0&&n<100?n:0;}
 function dateRow(li){var d=li&&li.querySelector('input[id^="day_"]');if(!d)return;var p=d.closest('.form-sub-label-container')||d;while(p.parentNode&&p.parentNode!==li&&!p.parentNode.querySelector('input[id^="year_"]'))p=p.parentNode;if(p.parentNode&&p.parentNode!==li){var row=p.parentNode;row.classList.add('mo-date-row');var a=row.parentNode;while(a&&a!==li){imp(a,{width:'100%','max-width':'100%','min-width':'0','box-sizing':'border-box'});a=a.parentNode;}imp(row,{display:'grid','grid-template-columns':'minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) auto',gap:'10px',width:'100%','max-width':'100%','box-sizing':'border-box'});Array.prototype.forEach.call(row.children,function(c){imp(c,{width:'auto','min-width':'0',margin:'0',float:'none'});});Array.prototype.forEach.call(row.querySelectorAll('input'),function(i){imp(i,{width:'100%','min-width':'0','box-sizing':'border-box'});});}}
 function phone(li){if(!li||li.querySelector('.mo-cc'))return null;var inp=li.querySelector('input[type=text],input[type=tel]');if(!inp)return null;var s=document.createElement('select');s.className='form-dropdown cb-cc mo-cc';s.setAttribute('aria-label','Country code');CODES.forEach(function(c){var o=document.createElement('option');o.value=c[1]?'+'+c[1]:'';o.textContent=c[1]?c[0]+' +'+c[1]:c[0];s.appendChild(o);});var w=document.createElement('div');w.className='mo-cc-wrap';inp.parentNode.insertBefore(w,inp);w.appendChild(s);w.appendChild(inp);imp(w,{display:'grid','grid-template-columns':'minmax(118px,38%) minmax(0,1fr)',gap:'10px',width:'100%'});[s,inp].forEach(function(e,n){imp(e,{width:'100%','min-width':'0','max-width':'100%','box-sizing':'border-box',margin:'0','grid-column':String(n+1),'grid-row':'1'});});inp.setAttribute('inputmode','tel');inp.setAttribute('placeholder','Phone number');Array.prototype.forEach.call(li.querySelectorAll('.form-sub-label,.form-description'),function(x){if(/country code/i.test(x.textContent))x.style.display='none';});return {inp:inp,sel:s};}
+/* Per-day ordering (preview only until Levi approves the wording: add "mopreview" to the page address).
+   A calendar where Friday, Saturday and past days are greyed out; several days can be picked.
+   Each picked day gets a box: Lunch or Dinner, Meat & Fish or Vegetarian, preferred dish, number of people.
+   The total adds up every day. On submit the day-by-day order is written at the top of Notes, and the
+   form's own fields are filled from it (first day's date and choices, all people, the grand total). */
+var MULTI=/mopreview/i.test(location.href);
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fffdf9;padding:12px;margin-top:10px;max-width:420px}'+
+ P+' .mo-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font:700 16px/1.3 Arial,sans-serif;color:#173b45}'+
+ P+' .mo-cal-head button{width:40px;height:40px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:700 18px Arial,sans-serif;color:#81293e;cursor:pointer}'+
+ P+' .mo-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}'+
+ P+' .mo-cal-grid .mo-wd{text-align:center;font:600 12px Arial,sans-serif;color:#6b7a80;padding:4px 0}'+
+ P+' .mo-cal-grid button{height:40px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:600 15px Arial,sans-serif;color:#173b45;cursor:pointer;padding:0}'+
+ P+' .mo-cal-grid button[disabled]{background:#eeeae5;color:#b3aca4;border-color:#eeeae5;cursor:default}'+
+ P+' .mo-cal-grid button.mo-on{background:#81293e;border-color:#81293e;color:#fff}'+
+ P+' .mo-days{display:grid;gap:14px;margin-top:4px}'+
+ P+' .mo-day{border:1px solid #e3d3bf;border-radius:14px;background:#fffdf9;padding:14px}'+
+ P+' .mo-day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:700 17px/1.3 Georgia,serif;color:#81293e}'+
+ P+' .mo-day-head button{border:0;background:none;color:#81293e;font:600 14px Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}'+
+ P+' .mo-q{font:700 14px/1.4 Arial,sans-serif;color:#173b45;margin:12px 0 6px}'+
+ P+' .mo-seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
+ P+' .mo-seg button{min-height:44px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:600 15px Arial,sans-serif;color:#173b45;cursor:pointer}'+
+ P+' .mo-seg button.mo-on{background:#81293e;border-color:#81293e;color:#fff}'+
+ P+' .mo-day select,'+P+' .mo-day input{width:100%!important;min-height:44px!important;box-sizing:border-box!important;border:1px solid #e3d3bf!important;border-radius:10px!important;background:#fff!important;padding:0 12px!important;font:15px Arial,sans-serif!important;margin:0!important}'+
+ P+' .mo-sub{margin-top:10px;font:600 14px Arial,sans-serif;color:#173b45}';
+function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function nice(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2],12);return WD[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];}
+function opts(li){var o=[];if(li)Array.prototype.forEach.call(li.querySelectorAll('input[type=radio]'),function(r){var l=li.querySelector('label[for="'+r.id+'"]');o.push({v:r.value,t:(l?l.textContent:r.value).trim(),r:r});});return o;}
+function seg(a,b,val,cb){var w=document.createElement('div');w.className='mo-seg';[a,b].forEach(function(x){var bt=document.createElement('button');bt.type='button';bt.textContent=x[1];bt.setAttribute('aria-pressed',val===x[0]);if(val===x[0])bt.className='mo-on';bt.onclick=function(){cb(x[0]);};w.appendChild(bt);});return w;}
+function q(t){var d=document.createElement('div');d.className='mo-q';d.textContent=t;return d;}
+function setRadio(li,re){if(!li)return;Array.prototype.forEach.call(li.querySelectorAll('input[type=radio]'),function(r){var l=li.querySelector('label[for="'+r.id+'"]');var t=r.value+' '+(l?l.textContent:'');if(re.test(t)){r.checked=true;r.dispatchEvent(new Event('click',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));}});}
+function setVal(i,v){if(!i)return;i.value=v;['input','keyup','change','blur'].forEach(function(e){i.dispatchEvent(new Event(e,{bubbles:true}));});}
+function multi(f,o){
+ var st=document.createElement('style');st.textContent=MCSS;document.head.appendChild(st);
+ var dli=o.dli,typeLi=o.typeLi,mealLi=findLi(f,/lunch or dinner/i),peopleLi=o.peopleLi,meatLi=o.meatLi,vegLi=o.vegLi,notesLi=findLi(f,/^\s*notes/i),totIn=o.totIn,sum=o.sum;
+ var DISH={meat:opts(meatLi),veg:opts(vegLi)};
+ [typeLi,mealLi,peopleLi,meatLi,vegLi].forEach(function(li){if(li)li.classList.add('mo-hide','mo-keep');});
+ var box=dli.querySelector('.mo-date-row');if(box)imp(box,{display:'none'});
+ var pick=dli.querySelector('img');if(pick&&pick.closest('.mo-date-row')===null)imp(pick,{display:'none'});
+ var cal=document.createElement('div');cal.className='mo-cal';dli.appendChild(cal);
+ var dayLi=document.createElement('li');dayLi.className='form-line mo-days-li';var days=document.createElement('div');days.className='mo-days';dayLi.appendChild(days);dli.parentNode.insertBefore(dayLi,dli.nextSibling);
+ var today=new Date();today.setHours(12,0,0,0);var view=new Date(today.getFullYear(),today.getMonth(),1,12);
+ var sel={};
+ function drawCal(){cal.innerHTML='';var h=document.createElement('div');h.className='mo-cal-head';var pv=document.createElement('button');pv.type='button';pv.textContent='\u2039';pv.setAttribute('aria-label','Previous month');var nx=document.createElement('button');nx.type='button';nx.textContent='\u203A';nx.setAttribute('aria-label','Next month');var t=document.createElement('span');t.textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();var first=view.getFullYear()===today.getFullYear()&&view.getMonth()===today.getMonth();pv.disabled=first;if(first)pv.style.visibility='hidden';pv.onclick=function(){view.setMonth(view.getMonth()-1);drawCal();};nx.onclick=function(){view.setMonth(view.getMonth()+1);drawCal();};h.appendChild(pv);h.appendChild(t);h.appendChild(nx);cal.appendChild(h);
+  var g=document.createElement('div');g.className='mo-cal-grid';['S','M','T','W','T','F','S'].forEach(function(x){var s=document.createElement('div');s.className='mo-wd';s.textContent=x;g.appendChild(s);});
+  var start=new Date(view);for(var i=0;i<start.getDay();i++)g.appendChild(document.createElement('span'));
+  var d=new Date(view);while(d.getMonth()===view.getMonth()){(function(dd){var b=document.createElement('button');b.type='button';b.textContent=dd.getDate();var k=key(dd),wd=dd.getDay();if(wd===5||wd===6||dd<today){b.disabled=true;}else{b.setAttribute('aria-pressed',!!sel[k]);if(sel[k])b.className='mo-on';b.onclick=function(){if(sel[k])delete sel[k];else sel[k]={meal:'',kind:'',dish:'',n:''};drawCal();drawDays();};}b.setAttribute('aria-label',nice(k));g.appendChild(b);})(new Date(d));d.setDate(d.getDate()+1);}
+  cal.appendChild(g);}
+ function line(k){var s=sel[k],n=parseInt(s.n,10)||0;return s.kind&&n?n*PRICES[s.kind]:0;}
+ function drawDays(){days.innerHTML='';Object.keys(sel).sort().forEach(function(k){var s=sel[k];var c=document.createElement('div');c.className='mo-day';c.setAttribute('data-day',k);
+  var h=document.createElement('div');h.className='mo-day-head';var tt=document.createElement('span');tt.textContent=nice(k);var rm=document.createElement('button');rm.type='button';rm.textContent='Remove';rm.onclick=function(){delete sel[k];drawCal();drawDays();};h.appendChild(tt);h.appendChild(rm);c.appendChild(h);
+  c.appendChild(q('Lunch or dinner?'));c.appendChild(seg(['Lunch','Lunch'],['Dinner','Dinner'],s.meal,function(v){s.meal=v;drawDays();}));
+  c.appendChild(q('Meat & Fish or Vegetarian?'));c.appendChild(seg(['meat','Meat & Fish ($55)'],['veg','Vegetarian ($40)'],s.kind,function(v){if(s.kind!==v)s.dish='';s.kind=v;drawDays();}));
+  if(s.kind){c.appendChild(q('Preferred dish'));var se=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent='Choose a dish';se.appendChild(o0);DISH[s.kind].forEach(function(x){var op=document.createElement('option');op.value=x.v;op.textContent=x.t;if(x.v===s.dish)op.selected=true;se.appendChild(op);});se.onchange=function(){s.dish=se.value;total();};c.appendChild(se);}
+  c.appendChild(q('How many people?'));var ni=document.createElement('input');ni.type='number';ni.min='1';ni.max='99';ni.setAttribute('inputmode','numeric');ni.value=s.n;ni.oninput=function(){s.n=ni.value;sb.textContent=subt(k);total();};ni.onchange=ni.oninput;c.appendChild(ni);
+  var sb=document.createElement('div');sb.className='mo-sub';sb.textContent=subt(k);c.appendChild(sb);
+  days.appendChild(c);});
+  dayLi.style.display=Object.keys(sel).length?'':'none';total();}
+ function subt(k){var s=sel[k],n=parseInt(s.n,10)||0;return (s.kind&&n)?(n+(n===1?' person':' people')+' x $'+PRICES[s.kind]+' = $'+line(k)):'';}
+ function total(){var ks=Object.keys(sel),t=0;ks.forEach(function(k){t+=line(k);});
+  if(totIn&&totIn.value!==(t?String(t):''))setVal(totIn,t?String(t):'');
+  if(done())fill();
+  sum.textContent=t?('Total for '+ks.length+(ks.length===1?' day':' days')+': $'+t):'Pick your days above to see your total.';}
+ drawCal();drawDays();
+ o.upd=total;
+ o.check=function(){var ks=Object.keys(sel).sort();if(!ks.length){msg(dli,'Please pick at least one day.');return dli;}msg(dli,'');var bad=null;
+  ks.forEach(function(k){var s=sel[k],c=days.querySelector('[data-day="'+k+'"]');var ok=s.meal&&s.kind&&s.dish&&(parseInt(s.n,10)>0);var m=c.querySelector('.mo-msg');if(!ok){if(!m){m=document.createElement('div');m.className='mo-msg';c.appendChild(m);}m.textContent='Please choose lunch or dinner, the menu, a dish and the number of people.';bad=bad||c;}else if(m)m.remove();});
+  if(bad)return bad;
+  fill();return null;};
+ function done(){var ks=Object.keys(sel);return ks.length&&ks.every(function(k){var s=sel[k];return s.meal&&s.kind&&s.dish&&parseInt(s.n,10)>0;});}
+ function fill(){var ks=Object.keys(sel).sort();if(!ks.length)return;
+  var k0=ks[0],s0=sel[k0],p=k0.split('-');
+  setVal(dli.querySelector('input[id^="day_"]'),String(+p[2]));setVal(dli.querySelector('input[id^="month_"]'),String(+p[1]));setVal(dli.querySelector('input[id^="year_"]'),p[0]);
+  setRadio(typeLi,s0.kind==='veg'?/vegetarian/i:/meat/i);setRadio(mealLi,new RegExp(s0.meal,'i'));
+  var li0=s0.kind==='veg'?vegLi:meatLi;DISH[s0.kind].forEach(function(x){if(x.v===s0.dish){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}});
+  var all=0,t=0,lines=[];ks.forEach(function(k){var s=sel[k],n=parseInt(s.n,10);all+=n;t+=line(k);var dt=(DISH[s.kind].filter(function(x){return x.v===s.dish;})[0]||{}).t||s.dish;lines.push('- '+nice(k)+': '+s.meal+', '+(s.kind==='veg'?'Vegetarian':'Meat & Fish')+', '+dt+', '+n+(n===1?' person':' people')+' ($'+line(k)+')');});
+  setVal(peopleLi&&peopleLi.querySelector('input'),String(all));
+  var na=notesLi&&notesLi.querySelector('textarea,input');if(na){var own=na.value.replace(/^ORDER BY DAY[\s\S]*?\nTotal \$\d+\n*/,'');na.value='ORDER BY DAY\n'+lines.join('\n')+'\nTotal $'+t+'\n'+(own?'\n'+own:'');}
+  setVal(totIn,String(t));}
+}
 function init(){
  var peopleLi=findLi(document,/how many people/i),totLi=findLi(document,/order total/i);if(!peopleLi||!totLi)return false;
  var f=peopleLi.closest('form')||peopleLi.closest('ul');if(!f||f.getAttribute('data-mo'))return true;f.setAttribute('data-mo','1');f.classList.add('mo-form');
@@ -39,7 +120,7 @@ function init(){
  var priceLi=textLi(f,/price per person/i);
  if(priceLi){var p=priceLi.querySelectorAll('p');var tgt=p.length?p[p.length-1]:priceLi;tgt.innerHTML='<strong>Price per person:</strong> Meat &amp; Fish $55, Vegetarian $40. Your total is worked out below.';}
  dateRow(dli);
- if(dli){['change','input','keyup'].forEach(function(e){dli.addEventListener(e,function(){setTimeout(function(){checkDate(dli);},0);},true);});document.addEventListener('click',function(){setTimeout(function(){checkDate(dli);},50);});}
+ if(dli&&!MULTI){['change','input','keyup'].forEach(function(e){dli.addEventListener(e,function(){setTimeout(function(){checkDate(dli);},0);},true);});document.addEventListener('click',function(){setTimeout(function(){checkDate(dli);},50);});}
  var ph=phone(phLi);
  var totIn=totLi.querySelector('input[type=number],input[type=text]');
  if(totIn){totIn.readOnly=true;totIn.setAttribute('aria-readonly','true');totIn.style.background='#f6f1ea';}
@@ -49,13 +130,15 @@ function init(){
   var n=people(peopleLi),amt=(k&&n)?n*PRICES[k]:0;
   if(totIn&&totIn.value!==(amt?String(amt):'')){totIn.value=amt?String(amt):'';['input','keyup','change','blur'].forEach(function(e){totIn.dispatchEvent(new Event(e,{bubbles:true}));});}
   sum.textContent=amt?(n+(n===1?' person':' people')+' x $'+PRICES[k]+' = $'+amt):'Choose Meat & Fish or Vegetarian and the number of people to see your total.';}
+ var O=null;if(MULTI&&dli){O={dli:dli,typeLi:typeLi,peopleLi:peopleLi,meatLi:meatLi,vegLi:vegLi,totIn:totIn,sum:sum};multi(f,O);upd=function(){O.upd();};}
  f.addEventListener('change',upd);f.addEventListener('input',function(e){if(e.target!==totIn)upd();});f.addEventListener('click',function(){setTimeout(upd,0);});upd();
  var sub=f.tagName==='FORM'?f:(f.closest('form')||f);
  sub.addEventListener('submit',function(e){var bad=null;
-  if(dli&&!checkDate(dli))bad=dli;
-  var k=kind(typeLi),menuLi=k==='veg'?vegLi:meatLi;if(k&&menuLi&&!menuLi.querySelector('input[type=radio]:checked')){msg(menuLi,'Please choose a preferred dish.');bad=bad||menuLi;}else if(menuLi)msg(menuLi,'');
+  if(O){bad=O.check();}else{
+  if(dli&&!checkDate(dli))bad=dli;}
+  var k=O?null:kind(typeLi),menuLi=k==='veg'?vegLi:meatLi;if(k&&menuLi&&!menuLi.querySelector('input[type=radio]:checked')){msg(menuLi,'Please choose a preferred dish.');bad=bad||menuLi;}else if(menuLi)msg(menuLi,'');
   if(bad){e.preventDefault();e.stopImmediatePropagation();bad.scrollIntoView({behavior:'smooth',block:'center'});return false;}
-  upd();
+  if(!O)upd();
   if(ph){var v=ph.inp.value.trim();if(v&&v.charAt(0)!=='+'&&ph.sel.value)ph.inp.value=ph.sel.value+' '+v.replace(/^0+/,'');}
  },true);
 
