@@ -59,6 +59,7 @@ function init(){
   if(ph){var v=ph.inp.value.trim();if(v&&v.charAt(0)!=='+'&&ph.sel.value)ph.inp.value=ph.sel.value+' '+v.replace(/^0+/,'');}
  },true);
 
+ if(/modebug/.test(location.href)){setTimeout(function(){try{var w=f.querySelector('.mo-cc-wrap');var d=function(e){var c=getComputedStyle(e),r=e.getBoundingClientRect();return e.tagName+' disp='+c.display+' pos='+c.position+' gtc='+c.gridTemplateColumns+' gcol='+c.gridColumnStart+'/'+c.gridColumnEnd+' grow='+c.gridRowStart+' w='+c.width+' minw='+c.minWidth+' x='+Math.round(r.left)+' y='+Math.round(r.top)+' style='+e.getAttribute('style');};var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:11px monospace;background:#fff;border:1px solid #999;padding:6px';pre.textContent='v4\n'+d(w)+'\n'+d(w.children[0])+'\n'+d(w.children[1])+'\nkids='+w.children.length;f.parentNode.insertBefore(pre,f);}catch(x){}},1500);}
  return true;}
 var tries=0;(function go(){if(!init()&&++tries<40)setTimeout(go,250);})();
 })();
