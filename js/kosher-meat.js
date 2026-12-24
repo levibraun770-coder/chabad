@@ -69,7 +69,8 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 })();
 
 /* Kosher Products request page (chabadbologna.com/7783678 only: the form whose heading is "Choose your products"). Added 24 Dec 2026, asked by Levi:
-   bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page.
+   bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page,
+   and the spam-trap field, the second news checkbox and the repeated pickup paragraph stay hidden (fields stay in the form).
    Wording stays as Levi approved ("confirm prices and availability"). Lives here because this file already loads
    on every page from the ChabadOne footer. Remove this block to roll back. */
 (function(){
@@ -100,6 +101,8 @@ v=v.replace('No products selected yet.','No items selected yet.');
 if(/\d+ product\(s\) selected/.test(v)||v.trim()==='No products selected')v=total?total+(total===1?' item':' items'):'No items selected';
 if(v!==o)t.nodeValue=v;});
 f.querySelectorAll('span,i,div,a,em').forEach(function(el){if(el.style.display!=='none'&&isPrint(el))el.style.setProperty('display','none','important');});
+f.querySelectorAll('li').forEach(function(li){if(li.style.display==='none')return;var t=li.textContent;if(t.indexOf('Should be Empty')>-1&&!li.querySelector('button'))li.style.setProperty('display','none','important');else if(t.indexOf('receive news')>-1&&!li.querySelector('#kp-news')&&!li.querySelector('button')&&li.querySelector('input[type=checkbox]'))li.style.setProperty('display','none','important');});
+f.querySelectorAll('p,div').forEach(function(el){if(el.style.display==='none'||el.querySelector('div,ul,li,button'))return;var t=el.textContent;if(t.indexOf('Orders must be collected')>-1&&t.length<300)el.style.setProperty('display','none','important');});
 f.querySelectorAll('button[type=submit],input[type=submit]').forEach(function(b){
 if(b.tagName==='BUTTON'){if(b.textContent.trim()==='SUBMIT')b.textContent='Submit';}else if(b.value==='SUBMIT'){b.value='Submit';}
 b.style.setProperty('text-transform','none','important');});
