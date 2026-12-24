@@ -4,3 +4,5 @@
 (function(){if(!/7419841|Kosher-Meal-Order/i.test(location.href))return;var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/'+(/mopreview/i.test(location.href)?'meal-order-next.js':'meal-order-main.js')+'?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
 /* Question helper chat bubble on every page (24 Dec 2026, approved by Levi). Live since 24 Dec 2026. Remove this line to take it off. */
 (function(){var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/question-helper.js?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
+/* PREVIEW ONLY: camp form in the shared style, only when the address has "cbpreview" (Levi said yes, 24 Dec 2026). Remove this line to take it off. */
+(function(){if(!/cbpreview/i.test(location.href)||!/7741737|Winter-Camp/i.test(location.href))return;var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/camp-preview.js?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
