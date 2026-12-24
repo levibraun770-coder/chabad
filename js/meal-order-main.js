@@ -62,8 +62,8 @@ function nice(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2],12);return WD
 function opts(li){var o=[];if(li)Array.prototype.forEach.call(li.querySelectorAll('input[type=radio]'),function(r){var l=li.querySelector('label[for="'+r.id+'"]');o.push({v:r.value,t:(l?l.textContent:r.value).trim(),r:r});});return o;}
 function seg(a,b,val,cb){var w=document.createElement('div');w.className='mo-seg';[a,b].forEach(function(x){var bt=document.createElement('button');bt.type='button';bt.textContent=x[1];bt.setAttribute('aria-pressed',val===x[0]);if(val===x[0])bt.className='mo-on';bt.onclick=function(){cb(x[0]);};w.appendChild(bt);});return w;}
 function q(t){var d=document.createElement('div');d.className='mo-q';d.textContent=t;return d;}
-function setRadio(li,re){if(!li)return;Array.prototype.forEach.call(li.querySelectorAll('input[type=radio]'),function(r){var l=li.querySelector('label[for="'+r.id+'"]');var t=r.value+' '+(l?l.textContent:'');if(re.test(t)){r.checked=true;r.dispatchEvent(new Event('click',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));}});}
-function setVal(i,v){if(!i)return;i.value=v;['input','keyup','change','blur'].forEach(function(e){i.dispatchEvent(new Event(e,{bubbles:true}));});}
+function setRadio(li,re){if(!li)return;Array.prototype.forEach.call(li.querySelectorAll('input[type=radio]'),function(r){var l=li.querySelector('label[for="'+r.id+'"]');var t=r.value+' '+(l?l.textContent:'');if(re.test(t)&&!r.checked){r.checked=true;r.dispatchEvent(new Event('click',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));}});}
+function setVal(i,v){if(!i||i.value===v)return;i.value=v;['input','keyup','change','blur'].forEach(function(e){i.dispatchEvent(new Event(e,{bubbles:true}));});}
 function multi(f,o){
  var st=document.createElement('style');st.textContent=MCSS;document.head.appendChild(st);
  var dli=o.dli,typeLi=o.typeLi,mealLi=findLi(f,/lunch or dinner/i),peopleLi=o.peopleLi,meatLi=o.meatLi,vegLi=o.vegLi,notesLi=findLi(f,/^\s*notes/i),totIn=o.totIn,sum=o.sum;
@@ -91,7 +91,9 @@ function multi(f,o){
   days.appendChild(c);});
   dayLi.style.display=Object.keys(sel).length?'':'none';total();}
  function subt(k){var s=sel[k],n=parseInt(s.n,10)||0;return (s.kind&&n)?(n+(n===1?' person':' people')+' x $'+PRICES[s.kind]+' = $'+line(k)):'';}
- function total(){var ks=Object.keys(sel),t=0;ks.forEach(function(k){t+=line(k);});
+ var busy=false;
+ function total(){if(busy)return;busy=true;try{total2();}finally{busy=false;}}
+ function total2(){var ks=Object.keys(sel),t=0;ks.forEach(function(k){t+=line(k);});
   if(totIn&&totIn.value!==(t?String(t):''))setVal(totIn,t?String(t):'');
   if(done())fill();
   sum.textContent=t?('Total for '+ks.length+(ks.length===1?' day':' days')+': $'+t):'Pick your days above to see your total.';}
@@ -106,7 +108,7 @@ function multi(f,o){
   var k0=ks[0],s0=sel[k0],p=k0.split('-');
   setVal(dli.querySelector('input[id^="day_"]'),String(+p[2]));setVal(dli.querySelector('input[id^="month_"]'),String(+p[1]));setVal(dli.querySelector('input[id^="year_"]'),p[0]);
   setRadio(typeLi,s0.kind==='veg'?/vegetarian/i:/meat/i);setRadio(mealLi,new RegExp(s0.meal,'i'));
-  var li0=s0.kind==='veg'?vegLi:meatLi;DISH[s0.kind].forEach(function(x){if(x.v===s0.dish){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}});
+  var li0=s0.kind==='veg'?vegLi:meatLi;DISH[s0.kind].forEach(function(x){if(x.v===s0.dish){if(!x.r.checked){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}}});
   var all=0,t=0,lines=[];ks.forEach(function(k){var s=sel[k],n=parseInt(s.n,10);all+=n;t+=line(k);var dt=(DISH[s.kind].filter(function(x){return x.v===s.dish;})[0]||{}).t||s.dish;lines.push('- '+nice(k)+': '+s.meal+', '+(s.kind==='veg'?'Vegetarian':'Meat & Fish')+', '+dt+', '+n+(n===1?' person':' people')+' ($'+line(k)+')');});
   setVal(peopleLi&&peopleLi.querySelector('input'),String(all));
   var na=notesLi&&notesLi.querySelector('textarea,input');if(na&&final){var own=na.value.replace(/^ORDER BY DAY[\s\S]*?\nTotal \$\d+\n*/,'');na.value='ORDER BY DAY\n'+lines.join('\n')+'\nTotal $'+t+'\n'+(own?'\n'+own:'');}
