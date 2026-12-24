@@ -90,6 +90,30 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
     var row=el('div','qh-row');row.appendChild(tw);row.appendChild(open);
     root.appendChild(panel);root.appendChild(row);document.body.appendChild(root);
+    /* Lift above a bar fixed to the bottom of the screen (e.g. Kosher Products Review bar). PREVIEW ONLY while "qhpreview" is in the address. */
+    var LIFT=/qhpreview/i.test(location.href);
+    function barHeight(){
+      var vh=window.innerHeight,h=0,xs=[window.innerWidth*0.3,window.innerWidth*0.6,window.innerWidth-40];
+      xs.forEach(function(x){
+        var st=document.elementsFromPoint?document.elementsFromPoint(x,vh-3):[];
+        for(var i=0;i<st.length;i++){
+          var e=st[i];if(root.contains(e))continue;
+          for(var n=e;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){
+            var cs=getComputedStyle(n);
+            if(cs.position==='fixed'||cs.position==='sticky'){var r=n.getBoundingClientRect();if(r.bottom>=vh-4&&r.width>window.innerWidth*0.5&&r.height<vh*0.4)h=Math.max(h,vh-r.top);break;}
+          }
+        }
+      });
+      return Math.round(h);
+    }
+    var lastH=-1;
+    function lift(){
+      if(!LIFT)return;var h=barHeight();if(h===lastH)return;lastH=h;
+      root.style.bottom=(16+h)+'px';
+      var pb=(window.innerWidth<=600?80:84)+h;panel.style.bottom=pb+'px';
+      panel.style.maxHeight='calc(100vh - '+(pb+20)+'px)';
+    }
+    if(LIFT){lift();setInterval(lift,1500);window.addEventListener('resize',lift);window.addEventListener('scroll',function(){setTimeout(lift,150);},{passive:true});}
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
