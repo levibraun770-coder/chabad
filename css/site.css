@@ -1087,7 +1087,7 @@ html body.cco_body:has(#AskTheRabbi_Div) #AskTheRabbi_Div :is(button,input[type=
 /* B. Home "I would like to..." band: cream instead of grey */
 html body.cco_body .hp-row:has(.icon-updates),html body.cco_body .hp-row .icon-updates,html body.cco_body .hp-row .icon-updates>.wrapper,html body.cco_body .hp-row .icon-updates .widget_content{background:#faf6ee!important;background-color:#faf6ee!important}
 /* C. Footer Facebook, WhatsApp and Instagram icons: bigger and cream */
-html body.cco_body #footer .cs-f-social-icons a.fa{font-size:28px!important;line-height:1!important;color:#faf6ee!important;margin:0 10px!important;padding:6px!important;opacity:1!important}
+html body.cco_body #footer .cs-f-social-icons a.fa{font-size:23px!important;line-height:1!important;color:#faf6ee!important;margin:0 8px!important;padding:5px!important;opacity:1!important}
 html body.cco_body #footer .cs-f-social-icons a.fa:is(:hover,:focus-visible){color:#fff!important}
 /* Kosher Meals page: WhatsApp button as wide as the Shabbat box beside it (all boxes on a page the same) */
 html body.cco_body .cob-meals-page .cob-meal-card .cob-button{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important}
