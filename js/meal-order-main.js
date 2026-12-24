@@ -100,16 +100,16 @@ function multi(f,o){
  o.check=function(){var ks=Object.keys(sel).sort();if(!ks.length){msg(dli,'Please pick at least one day.');return dli;}msg(dli,'');var bad=null;
   ks.forEach(function(k){var s=sel[k],c=days.querySelector('[data-day="'+k+'"]');var ok=s.meal&&s.kind&&s.dish&&(parseInt(s.n,10)>0);var m=c.querySelector('.mo-msg');if(!ok){if(!m){m=document.createElement('div');m.className='mo-msg';c.appendChild(m);}m.textContent='Please choose lunch or dinner, the menu, a dish and the number of people.';bad=bad||c;}else if(m)m.remove();});
   if(bad)return bad;
-  fill();return null;};
+  fill(1);return null;};
  function done(){var ks=Object.keys(sel);return ks.length&&ks.every(function(k){var s=sel[k];return s.meal&&s.kind&&s.dish&&parseInt(s.n,10)>0;});}
- function fill(){var ks=Object.keys(sel).sort();if(!ks.length)return;
+ function fill(final){var ks=Object.keys(sel).sort();if(!ks.length)return;
   var k0=ks[0],s0=sel[k0],p=k0.split('-');
   setVal(dli.querySelector('input[id^="day_"]'),String(+p[2]));setVal(dli.querySelector('input[id^="month_"]'),String(+p[1]));setVal(dli.querySelector('input[id^="year_"]'),p[0]);
   setRadio(typeLi,s0.kind==='veg'?/vegetarian/i:/meat/i);setRadio(mealLi,new RegExp(s0.meal,'i'));
   var li0=s0.kind==='veg'?vegLi:meatLi;DISH[s0.kind].forEach(function(x){if(x.v===s0.dish){x.r.checked=true;x.r.dispatchEvent(new Event('change',{bubbles:true}));}});
   var all=0,t=0,lines=[];ks.forEach(function(k){var s=sel[k],n=parseInt(s.n,10);all+=n;t+=line(k);var dt=(DISH[s.kind].filter(function(x){return x.v===s.dish;})[0]||{}).t||s.dish;lines.push('- '+nice(k)+': '+s.meal+', '+(s.kind==='veg'?'Vegetarian':'Meat & Fish')+', '+dt+', '+n+(n===1?' person':' people')+' ($'+line(k)+')');});
   setVal(peopleLi&&peopleLi.querySelector('input'),String(all));
-  var na=notesLi&&notesLi.querySelector('textarea,input');if(na){var own=na.value.replace(/^ORDER BY DAY[\s\S]*?\nTotal \$\d+\n*/,'');na.value='ORDER BY DAY\n'+lines.join('\n')+'\nTotal $'+t+'\n'+(own?'\n'+own:'');}
+  var na=notesLi&&notesLi.querySelector('textarea,input');if(na&&final){var own=na.value.replace(/^ORDER BY DAY[\s\S]*?\nTotal \$\d+\n*/,'');na.value='ORDER BY DAY\n'+lines.join('\n')+'\nTotal $'+t+'\n'+(own?'\n'+own:'');}
   setVal(totIn,String(t));}
 }
 function init(){
