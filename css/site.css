@@ -1095,5 +1095,5 @@ html body.cco_body .cob-meals-page .cob-meal-card .cob-button{display:block!impo
 /* PREVIEW ONLY (html.cb-pv, set when the address has cbpreview): forms matched to Friday Night Dinner. Not live for visitors. */
 html.cb-pv #BodyContainer form :is(input,textarea)::placeholder{color:#8d8588!important;opacity:1!important}
 html.cb-pv #BodyContainer form :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
-html.cb-pv body form.userform-form:not([id="7741737"]) .form-header{font:700 24px/1.25 Muli,Arial,sans-serif!important;color:#741d36!important;letter-spacing:0!important}
+html.cb-pv body form.userform-form:not([id="7741737"]) .form-header.form-header.form-header.form-header{font:700 24px/1.25 Muli,Arial,sans-serif!important;color:#741d36!important;letter-spacing:0!important}
 html.cb-pv #BodyContainer form .kp-news-row :is(label,span){color:#333!important}
