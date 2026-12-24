@@ -11,9 +11,9 @@
 var PRICES={meat:55,veg:40};
 var CODES=[['Italy',39],['Israel',972],['United States / Canada',1],['United Kingdom',44],['France',33],['Germany',49],['Switzerland',41],['Spain',34],['Netherlands',31],['Belgium',32],['Austria',43],['Argentina',54],['Brazil',55],['Mexico',52],['Australia',61],['South Africa',27],['Russia',7],['Ukraine',380],['Other',0]];
 var MSG='margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#fcf1f1;color:#81293e;font:600 14px/1.4 Arial,sans-serif';
-function form(){return document.getElementById('7419841')||document.querySelector('form[id="7419841"]');}
+function form(){var f=document.getElementById('7419841');if(f)return f;var a=document.querySelector('.mo-anchor');return a?(a.closest('form')||a.closest('ul')&&a.closest('ul').parentNode||null):null;}
 function rows(f){return Array.prototype.slice.call(f.querySelectorAll('li'));}
-function lab(li){return li.querySelector('label.form-label,label.form-label-left,label.form-label-top,.form-label');}
+function lab(li){var l=li.querySelector('label.form-label,label.form-label-left,label.form-label-top,.form-label');if(l)return l;l=li.querySelector('label');return (l&&!l.closest('.form-sub-label-container')&&!/form-sub-label/.test(l.className))?l:null;}
 function line(f,re){var r=null;rows(f).forEach(function(li){if(r)return;var l=lab(li);if(l&&re.test(l.textContent))r=li;});return r;}
 function textRow(f,re){var r=null;rows(f).forEach(function(li){if(!r&&!lab(li)&&re.test(li.textContent))r=li;});return r;}
 function msg(li,text){if(!li)return;var m=li.querySelector('.mo-msg');if(!m){m=document.createElement('div');m.className='mo-msg';m.style.cssText=MSG;li.appendChild(m);}m.textContent=text;m.style.display=text?'block':'none';}
@@ -43,7 +43,7 @@ function init(){var f=form();if(!f||f.getAttribute('data-mo'))return false;f.set
  if(dli){setSub(dli,'Sunday to Thursday only, at least 72 hours ahead.');['day_','month_','year_'].forEach(function(p){var i=dli.querySelector('input[id^="'+p+'"]');if(i)i.value='';});dli.addEventListener('change',function(){checkDate(dli);},true);dli.addEventListener('input',function(){checkDate(dli);},true);}
  var ph=phone(f);
  var upd=function(){menus(f,typeLi,meatLi,vegLi);setTotal(f,typeLi);};f.addEventListener('change',upd);f.addEventListener('input',upd);f.addEventListener('click',function(){setTimeout(upd,0);});upd();
- f.addEventListener('submit',function(e){var bad=null;
+ (f.tagName==='FORM'?f:(f.querySelector('form')||f)).addEventListener('submit',function(e){var bad=null;
   if(dli&&!checkDate(dli)){if(!dateOf(dli))msg(dli,'Please pick a day.');bad=bad||dli;}
   var mealRow=f.querySelector('#mo-meal');mealRow=mealRow&&mealRow.closest('li');if(!mealOf(f)){msg(mealRow,'Please choose lunch or dinner.');bad=bad||mealRow;}else msg(mealRow,'');
   var pRow=f.querySelector('#mo-people');pRow=pRow&&pRow.closest('li');if(!people(f)){msg(pRow,'Please enter the number of people.');bad=bad||pRow;}else msg(pRow,'');
