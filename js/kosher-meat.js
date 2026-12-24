@@ -45,20 +45,18 @@ after.parentNode.insertBefore(box,after.nextSibling);after.parentNode.insertBefo
 var bar=document.createElement('div');bar.className='km-bar';bar.innerHTML='<div><small></small><strong>$0.00</strong></div><a href="#km-sum">Review</a>';
 form.appendChild(bar);
 bar.querySelector('a').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var y=sh.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});},true);
-/* Local community code (added 24 Dec 2026, asked by Levi): ChabadOne shows the hidden "Local discount" field only when the
+/* Promo code for Bologna Kosher Club members (added 24 Dec 2026, wording by Levi): ChabadOne shows the hidden "Promo discount" field only when the
    right code is typed (a form condition), and this script fills it with minus 20% of the cuts, so ChabadOne's own total drops by 20%.
-   The code word lives only in the ChabadOne condition, not here. */
+   The code word lives only in the ChabadOne condition, not here; the box is uppercased with spaces removed, so the condition word has no spaces. */
 var code=null,disc=null;
 form.querySelectorAll('li').forEach(function(li){var lb=li.querySelector('label');if(!lb)return;var t=lb.textContent.replace(/\s+/g,' ').trim();
-if(/^Local community code/.test(t))code={li:li,inp:li.querySelector('input')};
-if(/^Local discount/.test(t))disc={li:li,inp:li.querySelector('input')};});
+if(/^(Local community code|Promo code)/.test(t))code={li:li,inp:li.querySelector('input')};
+if(/^(Local discount|Promo discount)/.test(t))disc={li:li,inp:li.querySelector('input')};});
 var cmsg=null,dline=null,W={};
 if(code&&code.inp&&disc&&disc.inp){
 disc.li.classList.add('km-off');
 var note=document.createElement('div');note.className='km-local';
-var PV=/promo-preview/.test(location.search+location.hash);
-var W=PV?{note:'<b>Members of Kosher Club:</b> ask us for your promo code.',label:'Promo code (optional)',line:'Promo code',ok:'Promo code applied.',bad:'That promo code doesn\u2019t match. Please check it with us.'}
-:{note:'<b>Part of our Bologna community?</b> Ask us for your local code, and 20% comes off your order.',label:'',line:'Local community discount (20%)',ok:'Code applied: 20% off.',bad:'That code doesn\u2019t match. Please check it with us.'};
+W={note:'<b>Members of Bologna Kosher Club:</b> ask us for your promo code.',label:'Promo code (optional)',line:'Promo code',ok:'Promo code applied.',bad:'That promo code doesn\u2019t match. Please check it with us.'};
 note.innerHTML=W.note;if(W.label){var cl=code.li.querySelector('label');if(cl)cl.textContent=W.label;}
 code.li.classList.add('km-code');
 box.parentNode.insertBefore(note,box.nextSibling);note.parentNode.insertBefore(code.li,note.nextSibling);
