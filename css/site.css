@@ -1065,3 +1065,5 @@ html body .cob-page:has(.cob-policy-text) h2,html body .cob-page:has(.cob-policy
 /* 5. Contact Us: hint words in grey, so they don't look typed in */
 #BodyContainer form:has(#comment) :is(input,textarea)::placeholder{color:#8d8588!important;opacity:1!important}
 #BodyContainer form:has(#comment) :is(input,textarea)::-webkit-input-placeholder{color:#8d8588!important;opacity:1!important}
+/* 2b. Jewish Bologna card titles dark (stronger) */
+html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3,html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a,html body.cco_body .cob-page :is(div,section,article,li):has(> h3 > a[href*="maps.app.goo.gl"]) > h3 > a:is(:link,:visited,:hover){color:#1f2a44!important}
