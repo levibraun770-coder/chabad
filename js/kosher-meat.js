@@ -185,6 +185,11 @@ if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUT
 }
 fix();
 new MutationObserver(function(){setTimeout(fix,0);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* Phones: the fixed bottom bar (item count and Review) jumps around while the keyboard is open, so it is hidden while a box is being typed in. */
+function bar(){var a=document.querySelector('a[href="#kp-summary"]');var el=a;while(el&&el!==document.body){if(getComputedStyle(el).position==='fixed')return el;el=el.parentElement;}return null;}
+function typing(t){return t&&f.contains(t)&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/checkbox|radio|submit|button|hidden/.test(t.type)));}
+document.addEventListener('focusin',function(e){if(!typing(e.target))return;var b=bar();if(b){b.dataset.kpHid='1';b.style.setProperty('visibility','hidden','important');}});
+document.addEventListener('focusout',function(){setTimeout(function(){if(typing(document.activeElement))return;var b=bar();if(b&&b.dataset.kpHid){b.style.removeProperty('visibility');delete b.dataset.kpHid;}},150);});
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
 })();
