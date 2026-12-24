@@ -70,8 +70,8 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 
 /* Kosher Products request page (chabadbologna.com/7783678 only: the form whose heading is "Choose your products"). Added 24 Dec 2026, asked by Levi:
    bottom bar counts items, no print icon, news checkbox and Submit look like the Friday Dinner page,
-   and the spam-trap field and the repeated pickup paragraph stay hidden, and the form's own news checkbox shows plainly
-   (the extra copy is hidden).
+   and the spam-trap field and the repeated pickup paragraph stay hidden. Notes (optional) sits right under Phone Number,
+   and the form's own news checkbox sits plainly just above Submit (the extra copy is hidden). Fields stay in the form.
    Wording stays as Levi approved ("confirm prices and availability"). Lives here because this file already loads
    on every page from the ChabadOne footer. Remove this block to roll back. */
 (function(){
@@ -107,15 +107,46 @@ f.querySelectorAll('p,div').forEach(function(el){if(el.style.display==='none'||e
 f.querySelectorAll('button[type=submit],input[type=submit]').forEach(function(b){
 if(b.tagName==='BUTTON'){if(b.textContent.trim()==='SUBMIT')b.textContent='Submit';}else if(b.value==='SUBMIT'){b.value='Submit';}
 b.style.setProperty('text-transform','none','important');});
+var btn=f.querySelector('button[type=submit],input[type=submit]');
+var bottom=btn?btn.closest('li'):null;
+function kid(li,el){while(el&&el.parentElement!==li)el=el.parentElement;return el;}
+var phoneLi=null;
+f.querySelectorAll('li').forEach(function(li){if(!phoneLi&&li.id!=='kp-notes-li'&&!li.querySelector('button,textarea')&&li.querySelector('input')&&li.textContent.indexOf('Phone Number')>-1)phoneLi=li;});
+var ta=null;
+f.querySelectorAll('textarea').forEach(function(x){if(ta)return;var lb=x.labels&&x.labels[0]?x.labels[0].textContent:'';var li=x.closest('li');if(/Notes/.test(lb)||(li&&/^\s*Notes/.test(li.textContent)))ta=x;});
+if(ta&&phoneLi){
+var nli=document.getElementById('kp-notes-li');
+if(!nli||!nli.contains(ta)){
+var src=ta.closest('li');
+var lab=(ta.labels&&ta.labels[0])?ta.labels[0]:null;
+if(!lab&&src){src.querySelectorAll('label,div,span').forEach(function(el){if(!lab&&el.children.length===0&&el.textContent.trim()==='Notes')lab=el;});}
+if(!nli){nli=document.createElement('li');nli.id='kp-notes-li';nli.className=src?src.className:'form-line';}
+var parts=[];
+if(src){var kl=lab?kid(src,lab):null,kt=kid(src,ta);
+if(kl&&!kl.querySelector('button')&&parts.indexOf(kl)<0)parts.push(kl);else if(lab)parts.push(lab);
+if(kt&&!kt.querySelector('button')){if(parts.indexOf(kt)<0)parts.push(kt);}else parts.push(ta);}
+else{if(lab)parts.push(lab);parts.push(ta);}
+parts.forEach(function(el){nli.appendChild(el);});
+}
+if(phoneLi.nextElementSibling!==nli)phoneLi.parentNode.insertBefore(nli,phoneLi.nextSibling);
+var lw=document.createTreeWalker(nli,NodeFilter.SHOW_TEXT),ln;
+while((ln=lw.nextNode())){if(ln.nodeValue.trim()==='Notes'){ln.nodeValue=ln.nodeValue.replace('Notes','Notes (optional)');break;}}
+}
 var nat=nativeBox();
-if(nat){var nl=nat.closest('li');
-if(nl){nl.style.removeProperty('display');if(getComputedStyle(nl).display==='none')nl.style.setProperty('display','block','important');
-[nl].concat([].slice.call(nl.querySelectorAll('*'))).forEach(function(el){if(el.tagName==='INPUT')return;el.style.setProperty('background','none','important');el.style.setProperty('border','0','important');el.style.setProperty('box-shadow','none','important');});
-nl.style.setProperty('padding','12px 0','important');nl.style.setProperty('margin','0','important');
+if(nat&&bottom&&btn){
+var row=document.getElementById('kp-news-row');
+if(!row||!row.contains(nat)){var nli2=nat.closest('li');row=nli2&&nli2!==bottom?kid(nli2,nat):nat.parentElement;if(row)row.id='kp-news-row';if(nli2&&nli2!==bottom)nli2.dataset.kpEmpty='1';}
+if(row){
+var bw=kid(bottom,btn);
+if(row.parentElement!==bottom||row.nextElementSibling!==bw)bottom.insertBefore(row,bw);
+[row].concat([].slice.call(row.querySelectorAll('*'))).forEach(function(el){if(el.tagName==='INPUT')return;el.style.setProperty('background','none','important');el.style.setProperty('border','0','important');el.style.setProperty('box-shadow','none','important');});
+row.style.setProperty('display','block','important');row.style.setProperty('padding','4px 0 0','important');row.style.setProperty('margin','0 0 14px','important');
 nat.style.setProperty('accent-color','var(--bo-wine,#83293d)','important');
-if(!nl.dataset.kpWatch){nl.dataset.kpWatch='1';new MutationObserver(function(){if(nl.style.display==='none')setTimeout(fix,0);}).observe(nl,{attributes:true,attributeFilter:['style']});}}
+f.querySelectorAll('li').forEach(function(li){if(li===bottom||li.id==='kp-notes-li')return;if(li.dataset.kpEmpty){if(!li.querySelector('input,textarea,select,button')&&li.style.display!=='none')li.style.setProperty('display','none','important');
+if(!li.dataset.kpWatch){li.dataset.kpWatch='1';new MutationObserver(function(){if(li.style.display!=='none')setTimeout(fix,0);}).observe(li,{attributes:true,attributeFilter:['style']});}}});
+}
 var kn=document.getElementById('kp-news');
-if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUTTON'&&!ch.querySelector('button')&&ch.style.display!=='none')ch.style.setProperty('display','none','important');});
+if(kn)Array.prototype.forEach.call(kn.children,function(ch){if(ch.tagName!=='BUTTON'&&!ch.querySelector('button')&&ch.style.display!=='none'&&!ch.contains(nat))ch.style.setProperty('display','none','important');});
 }
 }catch(e){}finally{busy=false;}
 }
