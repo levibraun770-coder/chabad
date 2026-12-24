@@ -36,7 +36,7 @@ function phone(li){if(!li||li.querySelector('.mo-cc'))return null;var inp=li.que
    Each picked day gets a box: Lunch or Dinner, Meat & Fish or Vegetarian, preferred dish, number of people.
    The total adds up every day. On submit the day-by-day order is written at the top of Notes, and the
    form's own fields are filled from it (first day's date and choices, all people, the grand total). */
-var MULTI=/mopreview/i.test(location.href);
+var MULTI=true; /* live: Levi said "Live" 24 Dec 2026 17:31 UTC */
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fffdf9;padding:12px;margin-top:10px;box-sizing:border-box;width:100%}'+
@@ -56,6 +56,7 @@ var MCSS=P+' .mo-cal{border:1px solid #e3d3bf;border-radius:14px;background:#fff
  P+' .mo-seg button{min-height:44px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:600 15px Arial,sans-serif;color:#173b45;cursor:pointer}'+
  P+' .mo-seg button.mo-on{background:#81293e;border-color:#81293e;color:#fff}'+
  P+' .mo-day select,'+P+' .mo-day input{width:100%!important;min-height:44px!important;box-sizing:border-box!important;border:1px solid #e3d3bf!important;border-radius:10px!important;background:#fff!important;padding:0 12px!important;font:15px Arial,sans-serif!important;margin:0!important}'+
+ P+' .mo-step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px}'+P+' .mo-step button{min-height:44px;border:1px solid #e3d3bf;border-radius:10px;background:#fff;font:700 22px Arial,sans-serif;color:#81293e;cursor:pointer}'+P+' .mo-step input{text-align:center}'+
  P+' .mo-sub{margin-top:10px;font:600 14px Arial,sans-serif;color:#173b45}';
 function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function nice(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2],12);return WD[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];}
@@ -86,7 +87,7 @@ function multi(f,o){
   c.appendChild(q('Lunch or dinner?'));c.appendChild(seg(['Lunch','Lunch'],['Dinner','Dinner'],s.meal,function(v){s.meal=v;drawDays();}));
   c.appendChild(q('Meat & Fish or Vegetarian?'));c.appendChild(seg(['meat','Meat & Fish ($55)'],['veg','Vegetarian ($40)'],s.kind,function(v){if(s.kind!==v)s.dish='';s.kind=v;drawDays();}));
   if(s.kind){c.appendChild(q('Preferred dish'));var se=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent='Choose a dish';se.appendChild(o0);DISH[s.kind].forEach(function(x){var op=document.createElement('option');op.value=x.v;op.textContent=x.t;if(x.v===s.dish)op.selected=true;se.appendChild(op);});se.onchange=function(){s.dish=se.value;total();};c.appendChild(se);}
-  c.appendChild(q('How many people?'));var ni=document.createElement('input');ni.type='number';ni.min='1';ni.max='99';ni.setAttribute('inputmode','numeric');ni.value=s.n;ni.oninput=function(){s.n=ni.value;sb.textContent=subt(k);total();};ni.onchange=ni.oninput;c.appendChild(ni);
+  c.appendChild(q('How many people?'));var ni=document.createElement('input');ni.type='number';ni.min='1';ni.max='99';ni.setAttribute('inputmode','numeric');ni.value=s.n;ni.oninput=function(){s.n=ni.value;sb.textContent=subt(k);total();};ni.onchange=ni.oninput;var stp=document.createElement('div');stp.className='mo-step';function bt(t,l,d){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.onclick=function(){var v=(parseInt(ni.value,10)||0)+d;if(v<1)v=d>0?1:'';if(v>99)v=99;ni.value=v;ni.oninput();};return b;}stp.appendChild(bt('\u2212','Fewer people',-1));stp.appendChild(ni);stp.appendChild(bt('+','More people',1));c.appendChild(stp);
   var sb=document.createElement('div');sb.className='mo-sub';sb.textContent=subt(k);c.appendChild(sb);
   days.appendChild(c);});
   dayLi.style.display=Object.keys(sel).length?'':'none';total();}
