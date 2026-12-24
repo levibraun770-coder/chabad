@@ -247,24 +247,3 @@ function run(){if(!fix()&&++tries<60)setTimeout(run,500);}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
 
-/* Header jump on phones (Levi, 24 Dec 2026: "As I'm scrolling down the page starts jumping"). The site theme pins the
-   top bar (#header gets the class "on-scroll", which makes it position:fixed) once you scroll on a phone. A fixed bar
-   no longer takes up room, so the whole page slid up by the bar's height, and back down when the class went away.
-   While the bar is pinned, the same room is kept at the top of the page, so nothing moves. Remove this block to roll back. */
-(function(){
-var tries=0;
-function run(){
-var h=document.getElementById('header');
-if(!h){if(++tries<40)setTimeout(run,250);return;}
-var last=0,on=false;
-function sync(){
-var pinned=h.classList.contains('on-scroll')&&getComputedStyle(h).position==='fixed';
-if(!pinned){last=h.offsetHeight||last;}
-if(pinned&&!on){on=true;document.body.style.setProperty('padding-top',(last||h.offsetHeight)+'px','important');}
-else if(!pinned&&on){on=false;document.body.style.removeProperty('padding-top');}
-}
-last=h.offsetHeight;sync();
-new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['class','style']});
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
-})();
