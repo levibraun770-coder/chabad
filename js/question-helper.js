@@ -90,8 +90,8 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
     var row=el('div','qh-row');row.appendChild(tw);row.appendChild(open);
     root.appendChild(panel);root.appendChild(row);document.body.appendChild(root);
-    /* Lift above a bar fixed to the bottom of the screen (e.g. Kosher Products Review bar). PREVIEW ONLY while "qhpreview" is in the address. */
-    var LIFT=/qhpreview/i.test(location.href);
+    /* Lift above a bar fixed to the bottom of the screen (e.g. Kosher Products Review bar). Live since 25 Dec 2026 (Levi). */
+    var LIFT=true;
     function barHeight(){
       var vh=window.innerHeight,h=0,xs=[window.innerWidth*0.3,window.innerWidth*0.6,window.innerWidth-40];
       xs.forEach(function(x){
