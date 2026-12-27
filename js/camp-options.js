@@ -158,5 +158,16 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,400);},{once:true});
   else{run();setTimeout(run,400);}
+  /* A child's Attendance row shows only when that child's other rows show (their Date of birth row sits just above it).
+     The page's own camp code sometimes shows rows 2 to 4 of Attendance on load; this puts them back. */
+  function sync(){var f=document.getElementById('7741737');if(!f)return;[28,33,38].forEach(function(n){
+    var li=f.querySelector('#id_'+n),p=li&&li.previousElementSibling;if(!p)return;
+    if(getComputedStyle(p).display==='none'){if(!(li.style.display==='none'&&li.style.getPropertyPriority('display')==='important'))li.style.setProperty('display','none','important');li.setAttribute('data-gy3off','1');}
+    else if(li.hasAttribute('data-gy3off')){li.removeAttribute('data-gy3off');if(!li.classList.contains('gy-inactive'))li.style.removeProperty('display');}
+  });}
+  function watch(){var f=document.getElementById('7741737');if(!f||f._gy3watch)return;f._gy3watch=1;sync();
+    new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['style','class'],subtree:true,childList:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+  setTimeout(function(){watch();sync();},1500);
   setTimeout(rehide,1500);
 })();
