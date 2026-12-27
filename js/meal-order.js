@@ -7,4 +7,4 @@
 /* PREVIEW ONLY: camp form in the shared style, only when the address has "cbpreview" (Levi said yes, 24 Dec 2026). Remove this line to take it off. */
 (function(){if(!/cbpreview/i.test(location.href)||!/7741737|Winter-Camp/i.test(location.href))return;var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/camp-preview.js?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
 /* Camp week 1 Main/Kiddie choice with full week or per day (Levi approved, 27 Dec 2026). */
-(function(){if(!/7741737|Winter-Camp/i.test(location.href)))return;var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/camp-options.js?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
+(function(){if(!/7741737|Winter-Camp/i.test(location.href))return;var s=document.createElement('script');s.src='https://levibraun770-coder.github.io/chabad/js/camp-options.js?t='+Math.floor(Date.now()/60000);document.body.appendChild(s);})();
