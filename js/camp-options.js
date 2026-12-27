@@ -64,7 +64,7 @@
     var t1=el('div','gy3-title','Week 1 · 28 December – 1 January');
     var camps=el('div','gy3-camps');
     function campBtn(name,small){var b=el('button','gy3-camp',name);b.type='button';b.appendChild(el('small','',small));b.setAttribute('aria-pressed','false');camps.appendChild(b);return b;}
-    var bMain=campBtn('Main Camp','ages 3–7'),bKid=campBtn('Kiddie Camp','under 3');
+    var bMain=campBtn('Main Camp','ages 3–7'),bKid=campBtn('Kiddie Camp','ages 1–2');
     function pickBtn(text){var b=el('button','gy3-pick',text);b.type='button';b.setAttribute('aria-expanded','false');return b;}
     var sMain={p:pickBtn('Choose days · '+price(mainDays[0])+'/day'),full:mainFull,days:mainDays};
     var sKid={p:pickBtn('Choose days · '+price(kidDays[0])+'/day'),full:kidFull,days:kidDays};
