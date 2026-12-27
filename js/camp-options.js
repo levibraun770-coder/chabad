@@ -6,6 +6,9 @@
 (function(){
   var KIDS=[5,28,33,38];
   var W2=/Week 2|\b[456] Jan\b/;
+  /* Children not yet added stay hidden whatever the form's own code does on load (it sometimes showed their Attendance rows). */
+  (function(){if(document.getElementById('gy3-hide'))return;var s=document.createElement('style');s.id='gy3-hide';
+    s.textContent='form[id="7741737"] li.gy-inactive{display:none!important}';(document.head||document.documentElement).appendChild(s);})();
   function q(x){return x.closest('.form-checkbox-item');}
   function lab(x){var r=q(x);return r&&r.querySelector('label');}
   function price(x){var m=(x&&x.value||'').match(/\$\s?(\d+)/);return m?'$'+m[1]:'';}
@@ -155,4 +158,5 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,400);},{once:true});
   else{run();setTimeout(run,400);}
+  setTimeout(rehide,1500);
 })();
