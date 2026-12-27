@@ -140,6 +140,19 @@
     var ok=KIDS.map(function(n){return setup(f,n);});
     if(ok.some(Boolean)&&!document.documentElement.dataset.gy3){document.documentElement.dataset.gy3='1';document.addEventListener('click',check,true);document.addEventListener('submit',check,true);document.addEventListener('click',tap,false);document.addEventListener('change',tap,false);}rehide();
   }
+  /* Debug only (address has "gydebug"): shows who changes the rows of children not yet added. Visitors never see it. */
+  if(/gydebug/i.test(location.href)){
+    var LOG=[];
+    var watch=function(){var f=document.getElementById('7741737');if(!f)return;[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40].forEach(function(id){var li=f.querySelector('#id_'+id);if(!li||li._gyw)return;li._gyw=1;var st=li.style,proto=Object.getPrototypeOf(st);
+      var d=Object.getOwnPropertyDescriptor(proto,'display')||Object.getOwnPropertyDescriptor(CSSStyleDeclaration.prototype,'display');
+      try{Object.defineProperty(st,'display',{configurable:true,get:function(){return d.get.call(st);},set:function(v){LOG.push('#id_'+id+' display="'+v+'" '+(new Error().stack||'').split('\n').slice(2,6).join(' | '));d.set.call(st,v);}});}catch(e){LOG.push('nowatch '+e);}
+      var rp=st.removeProperty;st.removeProperty=function(k){if(k==='display'&&!(new Error().stack||'').match(/paint/))LOG.push('#id_'+id+' removeProperty '+(new Error().stack||'').split('\n').slice(2,6).join(' | '));return rp.apply(st,arguments);};
+    });};
+    watch();document.addEventListener('DOMContentLoaded',watch);
+    setTimeout(function(){var f=document.getElementById('7741737');if(!f)return;var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:11px monospace;background:#fff;border:1px solid #999;padding:6px;max-height:none';
+      var out=[];[28,33,38].forEach(function(n){var li=f.querySelector('#id_'+n);if(li)out.push('#id_'+n+' class='+li.className+' style='+li.style.cssText+' computed='+getComputedStyle(li).display);});
+      pre.textContent=out.concat(LOG).join('\n');var c=f.querySelector('#cid_5');if(c)c.appendChild(pre);},4000);
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,400);},{once:true});
   else{run();setTimeout(run,400);}
 })();
