@@ -132,10 +132,13 @@
       if(!st.all.some(function(x){return x.checked;})){e.preventDefault();e.stopImmediatePropagation();st.msg.hidden=false;st.box.scrollIntoView({block:'center'});return;}
     }
   }
+  /* Keep the rows of children not yet added hidden: a tap can make the form show their Attendance row again. */
+  function rehide(){var f=document.getElementById('7741737');if(!f)return;f.querySelectorAll('li.gy-inactive').forEach(function(li){if(li.style.display!=='none'||li.style.getPropertyPriority('display')!=='important')li.style.setProperty('display','none','important');});}
+  function tap(e){var f=document.getElementById('7741737');if(f&&e.target&&f.contains(e.target)){setTimeout(rehide,0);setTimeout(rehide,300);}}
   function run(){
     var f=document.getElementById('7741737');if(!f||f.tagName!=='FORM'||!f.querySelector('#gywinter'))return;
     var ok=KIDS.map(function(n){return setup(f,n);});
-    if(ok.some(Boolean)&&!document.documentElement.dataset.gy3){document.documentElement.dataset.gy3='1';document.addEventListener('click',check,true);document.addEventListener('submit',check,true);}
+    if(ok.some(Boolean)&&!document.documentElement.dataset.gy3){document.documentElement.dataset.gy3='1';document.addEventListener('click',check,true);document.addEventListener('submit',check,true);document.addEventListener('click',tap,false);document.addEventListener('change',tap,false);}rehide();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,400);},{once:true});
   else{run();setTimeout(run,400);}
