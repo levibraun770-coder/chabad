@@ -16,16 +16,14 @@
     var P='form[id="7741737"]:has(#gywinter) :is(#cid_5,#cid_28,#cid_33,#cid_38) .gy3';
     s.textContent=
       P+'{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:none!important}'+
-      P+' .gy3-hold{display:none!important}'+
+      P+' .gy3-pick[hidden]{display:none!important}'+
       P+' .gy3-title{margin:8px 0 0;color:#81293e;font:600 17px/1.35 Georgia,serif}'+
       P+' .gy3-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'+
       P+' .gy3-camp{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;box-sizing:border-box;width:100%;margin:0;padding:10px 8px;border:1px solid #dfd0c0;border-radius:12px;background:#fffdf9;color:#173b45;font:650 15px/1.3 Arial,sans-serif;text-align:center;cursor:pointer}'+
       P+' .gy3-camp small{display:block;margin-top:3px;font:400 13px/1.3 Arial,sans-serif;color:#5b6b70}'+
       P+' .gy3-camp[aria-pressed="true"]{border:2px solid #81293e;background:#fcf1f1;color:#81293e}'+
       P+' .gy3-camp:focus-visible,'+P+' .gy3-pick:focus-visible{outline:2px solid #81293e;outline-offset:2px}'+
-      P+' .gy3-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}'+
-      P+' .gy3-sec[hidden]{display:none!important}'+
-      P+'>.form-checkbox-item,'+P+' .gy3-sec>.form-checkbox-item{display:block!important;position:relative;grid-column:1/-1;margin:0!important;float:none!important;border:1px solid #dfd0c0!important;border-radius:12px;background:#fffdf9!important;box-sizing:border-box}'+
+      P+'>.form-checkbox-item{display:block!important;position:relative;grid-column:1/-1;margin:0!important;float:none!important;border:1px solid #dfd0c0!important;border-radius:12px;background:#fffdf9!important;box-sizing:border-box}'+
       P+' .form-checkbox-item.gy3-week{background:#fcf1e4!important;border-color:#e3c9b3!important}'+
       P+' .form-checkbox-item.gy3-day{margin-inline-start:13px!important;font-weight:400!important}'+
       P+' .form-checkbox-item.gy3-week{font-weight:650!important}'+
@@ -60,39 +58,43 @@
     lab(mainFull).textContent='Full week · '+price(mainFull);
     lab(kidFull).textContent='Full week · '+price(kidFull);
     kidDays.forEach(function(x){if(!shared)lab(x).textContent=x.value.replace(/^\s*Kiddie Camp\s*·\s*/,'');});
-    var box=el('div','gy3'),hold=el('div','gy3-hold');
+    /* The form prices each tick by its place in the list, so the form's own rows never change order here:
+       titles and buttons go between them, and rows are only shown or hidden. */
+    var box=el('div','gy3');
     var t1=el('div','gy3-title','Week 1 · 28 December – 1 January');
     var camps=el('div','gy3-camps');
     function campBtn(name,small){var b=el('button','gy3-camp',name);b.type='button';b.appendChild(el('small','',small));b.setAttribute('aria-pressed','false');camps.appendChild(b);return b;}
     var bMain=campBtn('Main Camp','ages 3–7'),bKid=campBtn('Kiddie Camp','under 3');
-    function section(fullX,days){
-      var s=el('div','gy3-sec'),p=el('button','gy3-pick','Choose days · '+price(days[0])+'/day');p.type='button';p.setAttribute('aria-expanded','false');
-      s.hidden=true;return {s:s,p:p,full:fullX,days:days};
-    }
-    var sMain=section(mainFull,mainDays),sKid=section(kidFull,kidDays);
+    function pickBtn(text){var b=el('button','gy3-pick',text);b.type='button';b.setAttribute('aria-expanded','false');return b;}
+    var sMain={p:pickBtn('Choose days · '+price(mainDays[0])+'/day'),full:mainFull,days:mainDays};
+    var sKid={p:pickBtn('Choose days · '+price(kidDays[0])+'/day'),full:kidFull,days:kidDays};
     var msg=el('p','gy3-msg','Please choose Main Camp or Kiddie Camp, or week 2 days.');msg.hidden=true;msg.setAttribute('aria-live','polite');
     var t2=el('div','gy3-title','Week 2 · 4–6 January, until 12:30');
-    var p2=el('button','gy3-pick','Choose days, week 2 · '+price(w2days[0])+'/day');p2.type='button';p2.setAttribute('aria-expanded','false');
+    var p2=pickBtn('Choose days, week 2 · '+price(w2days[0])+'/day');
     all.forEach(function(x){q(x).classList.remove('gy2-week','gy2-day','gy2-hide');});
     [mainFull,kidFull,w2full].forEach(function(x){q(x).classList.add('gy3-week');});
     w1days.concat(w2days).forEach(function(x){q(x).classList.add('gy3-day');});
-    box.append(t1,camps,sMain.s,sKid.s,msg,t2,q(w2full),p2);
-    w2days.forEach(function(x){box.appendChild(q(x));});
-    box.appendChild(hold);
+    box.append(t1,camps);
+    all.forEach(function(x){
+      if(x===w2full)box.append(msg,t2);
+      box.appendChild(q(x));
+      if(x===kidFull)box.append(sMain.p,sKid.p);
+      if(x===w2full)box.appendChild(p2);
+    });
+    if(all.some(function(x,i){return box.querySelectorAll('input[type="checkbox"]')[i]!==x;}))return false;
     g.parentElement.insertBefore(box,g);g.style.setProperty('display','none','important');
     var camp=null,open={main:false,kid:false,w2:false},busy=false;
     function S(c){return c==='main'?sMain:sKid;}
     function clear(list){busy=true;try{list.forEach(function(x){if(x.checked){x.checked=false;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));}});}finally{busy=false;}}
+    function show(x,on){q(x).classList.toggle('gy3-off',!on);}
     function paint(){
       bMain.setAttribute('aria-pressed',String(camp==='main'));bKid.setAttribute('aria-pressed',String(camp==='kid'));
-      [['main',sMain],['kid',sKid]].forEach(function(a){
-        var c=a[0],s=a[1],on=camp===c;s.s.hidden=!on;
-        if(on){s.s.append(q(s.full),s.p);s.days.forEach(function(x){s.s.appendChild(q(x));});}
-        else{hold.appendChild(q(s.full));if(!(shared&&camp))s.days.forEach(function(x){hold.appendChild(q(x));});}
-        s.p.setAttribute('aria-expanded',String(on&&open[c]));
-      });
-      if(camp)S(camp).days.forEach(function(x){q(x).classList.toggle('gy3-off',!open[camp]);});
-      w2days.forEach(function(x){q(x).classList.toggle('gy3-off',!open.w2);});p2.setAttribute('aria-expanded',String(open.w2));
+      show(mainFull,camp==='main');show(kidFull,camp==='kid');
+      sMain.p.hidden=camp!=='main';sKid.p.hidden=camp!=='kid';
+      sMain.p.setAttribute('aria-expanded',String(camp==='main'&&open.main));sKid.p.setAttribute('aria-expanded',String(camp==='kid'&&open.kid));
+      mainDays.forEach(function(x){show(x,shared?(!!camp&&open[camp]):(camp==='main'&&open.main));});
+      if(!shared)kidDays.forEach(function(x){show(x,camp==='kid'&&open.kid);});
+      w2days.forEach(function(x){show(x,open.w2);});p2.setAttribute('aria-expanded',String(open.w2));
     }
     function any(list){return list.some(function(x){return x.checked;});}
     function guess(){
