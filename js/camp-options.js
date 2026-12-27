@@ -1,0 +1,140 @@
+/* Gan Yisroel Winter Camp (form 7741737): week 1 asks Main Camp or Kiddie Camp first, then Full week or Choose days.
+   Week 2 stays one camp for all ages: Full week or Choose days.
+   Asked by Levi, 27 Dec 2026. Loaded from js/meal-order.js. Changes the layout only: every choice is still the form's own
+   checkbox, so prices and the total come from the form. Works with the old options (shared days) and the new ones
+   (separate "Kiddie Camp · <day>" options). Reacts only to page load and taps. */
+(function(){
+  var KIDS=[5,28,33,38];
+  var W2=/Week 2|\b[456] Jan\b/;
+  function q(x){return x.closest('.form-checkbox-item');}
+  function lab(x){var r=q(x);return r&&r.querySelector('label');}
+  function price(x){var m=(x&&x.value||'').match(/\$\s?(\d+)/);return m?'$'+m[1]:'';}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  function css(){
+    if(document.getElementById('gy3-css'))return;
+    var s=el('style');s.id='gy3-css';
+    var P='form[id="7741737"]:has(#gywinter) .gy3';
+    s.textContent=
+      P+'{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:none!important}'+
+      P+' .gy3-hold{display:none!important}'+
+      P+' .gy3-title{margin:8px 0 0;color:#81293e;font:600 17px/1.35 Georgia,serif}'+
+      P+' .gy3-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'+
+      P+' .gy3-camp{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;box-sizing:border-box;width:100%;margin:0;padding:10px 8px;border:1px solid #dfd0c0;border-radius:12px;background:#fffdf9;color:#173b45;font:650 15px/1.3 Arial,sans-serif;text-align:center;cursor:pointer}'+
+      P+' .gy3-camp small{display:block;margin-top:3px;font:400 13px/1.3 Arial,sans-serif;color:#5b6b70}'+
+      P+' .gy3-camp[aria-pressed="true"]{border:2px solid #81293e;background:#fcf1f1;color:#81293e}'+
+      P+' .gy3-camp:focus-visible,'+P+' .gy3-pick:focus-visible{outline:2px solid #81293e;outline-offset:2px}'+
+      P+' .gy3-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}'+
+      P+' .gy3-sec[hidden]{display:none!important}'+
+      P+'>.form-checkbox-item,'+P+' .gy3-sec>.form-checkbox-item{display:block!important;position:relative;grid-column:1/-1;margin:0!important;float:none!important;border:1px solid #dfd0c0!important;border-radius:12px;background:#fffdf9!important;box-sizing:border-box}'+
+      P+' .form-checkbox-item.gy3-week{background:#fcf1e4!important;border-color:#e3c9b3!important}'+
+      P+' .form-checkbox-item.gy3-day{margin-inline-start:13px!important;font-weight:400!important}'+
+      P+' .form-checkbox-item.gy3-week{font-weight:650!important}'+
+      P+' .form-checkbox-item.gy3-off{display:none!important}'+
+      P+' .form-checkbox-item:has(input:checked){border-color:#81293e!important;background:#f9edf0!important}'+
+      P+' .form-checkbox-item label{display:flex!important;align-items:center;min-height:44px;margin:0!important;padding:9px 12px 9px 40px!important;box-sizing:border-box;width:100%!important;font-size:14px!important;white-space:normal!important;cursor:pointer}'+
+      P+' .form-checkbox-item input{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:16px!important;height:16px!important;margin:0!important;accent-color:#81293e}'+
+      P+' .gy3-pick{min-height:46px;width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #d6cbbf;border-radius:12px;background:#fffdf9;color:#74263c;font:650 14px/1.4 Arial,sans-serif;text-align:start;cursor:pointer}'+
+      P+' .gy3-pick[aria-expanded="true"]{border-color:#81293e}'+
+      P+' .gy3-msg{margin:0;color:#81293e;font:600 14px/1.4 Arial,sans-serif}'+
+      P+' .gy3-msg[hidden]{display:none!important}'+
+      '@media(max-width:340px){'+P+' .gy3-camps{grid-template-columns:minmax(0,1fr)}}';
+    document.head.appendChild(s);
+  }
+  function setup(f,n){
+    var cid=f.querySelector('#cid_'+n);if(!cid)return false;
+    if(cid.querySelector('.gy3'))return true;
+    var all=[].slice.call(cid.querySelectorAll('input[type="checkbox"]'));
+    if(!all.length||all.some(function(x){return !q(x)||!lab(x);}))return false;
+    var w2=all.filter(function(x){return W2.test(x.value);}),w1=all.filter(function(x){return w2.indexOf(x)<0;});
+    var full=function(list,re){return list.filter(function(x){return /Full week/.test(x.value)&&(!re||re.test(x.value));})[0];};
+    var mainFull=full(w1,/Main Camp/),kidFull=full(w1,/Kiddie Camp/),w2full=full(w2);
+    var w1days=w1.filter(function(x){return !/Full week/.test(x.value);});
+    var kidDays=w1days.filter(function(x){return /Kiddie/.test(x.value);});
+    var mainDays=w1days.filter(function(x){return kidDays.indexOf(x)<0;});
+    var shared=!kidDays.length;if(shared)kidDays=mainDays;
+    var w2days=w2.filter(function(x){return x!==w2full;});
+    if(!mainFull||!kidFull||!mainDays.length||!w2full||!w2days.length)return false;
+    var g=q(all[0]).parentElement;if(!g)return false;
+    css();
+    /* Short labels on screen; the submitted value stays the form's own. */
+    lab(mainFull).textContent='Full week · '+price(mainFull);
+    lab(kidFull).textContent='Full week · '+price(kidFull);
+    kidDays.forEach(function(x){if(!shared)lab(x).textContent=x.value.replace(/^\s*Kiddie Camp\s*·\s*/,'');});
+    var box=el('div','gy3'),hold=el('div','gy3-hold');
+    var t1=el('div','gy3-title','Week 1 · 28 December – 1 January');
+    var camps=el('div','gy3-camps');
+    function campBtn(name,small){var b=el('button','gy3-camp',name);b.type='button';b.appendChild(el('small','',small));b.setAttribute('aria-pressed','false');camps.appendChild(b);return b;}
+    var bMain=campBtn('Main Camp','ages 3–7'),bKid=campBtn('Kiddie Camp','under 3');
+    function section(fullX,days){
+      var s=el('div','gy3-sec'),p=el('button','gy3-pick','Choose days · '+price(days[0])+'/day');p.type='button';p.setAttribute('aria-expanded','false');
+      s.hidden=true;return {s:s,p:p,full:fullX,days:days};
+    }
+    var sMain=section(mainFull,mainDays),sKid=section(kidFull,kidDays);
+    var msg=el('p','gy3-msg','Please choose Main Camp or Kiddie Camp, or week 2 days.');msg.hidden=true;msg.setAttribute('aria-live','polite');
+    var t2=el('div','gy3-title','Week 2 · 4–6 January, until 12:30');
+    var p2=el('button','gy3-pick','Choose days, week 2 · '+price(w2days[0])+'/day');p2.type='button';p2.setAttribute('aria-expanded','false');
+    all.forEach(function(x){q(x).classList.remove('gy2-week','gy2-day','gy2-hide');});
+    [mainFull,kidFull,w2full].forEach(function(x){q(x).classList.add('gy3-week');});
+    w1days.concat(w2days).forEach(function(x){q(x).classList.add('gy3-day');});
+    box.append(t1,camps,sMain.s,sKid.s,msg,t2,q(w2full),p2);
+    w2days.forEach(function(x){box.appendChild(q(x));});
+    box.appendChild(hold);
+    g.parentElement.insertBefore(box,g);g.style.setProperty('display','none','important');
+    var camp=null,open={main:false,kid:false,w2:false},busy=false;
+    function S(c){return c==='main'?sMain:sKid;}
+    function clear(list){busy=true;try{list.forEach(function(x){if(x.checked){x.checked=false;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));}});}finally{busy=false;}}
+    function paint(){
+      bMain.setAttribute('aria-pressed',String(camp==='main'));bKid.setAttribute('aria-pressed',String(camp==='kid'));
+      [['main',sMain],['kid',sKid]].forEach(function(a){
+        var c=a[0],s=a[1],on=camp===c;s.s.hidden=!on;
+        if(on){s.s.append(q(s.full),s.p);s.days.forEach(function(x){s.s.appendChild(q(x));});}
+        else{hold.appendChild(q(s.full));if(!(shared&&camp))s.days.forEach(function(x){hold.appendChild(q(x));});}
+        s.p.setAttribute('aria-expanded',String(on&&open[c]));
+      });
+      if(camp)S(camp).days.forEach(function(x){q(x).classList.toggle('gy3-off',!open[camp]);});
+      w2days.forEach(function(x){q(x).classList.toggle('gy3-off',!open.w2);});p2.setAttribute('aria-expanded',String(open.w2));
+    }
+    function any(list){return list.some(function(x){return x.checked;});}
+    function guess(){
+      camp=(kidFull.checked||(!shared&&any(kidDays)))?'kid':(mainFull.checked||any(mainDays))?'main':camp;
+      if(camp)open[camp]=any(S(camp).days)&&!S(camp).full.checked;
+      open.w2=any(w2days)&&!w2full.checked;
+    }
+    function choose(c){if(camp===c)return;clear(w1);camp=c;open.main=open.kid=false;msg.hidden=true;paint();}
+    bMain.addEventListener('click',function(){choose('main');});
+    bKid.addEventListener('click',function(){choose('kid');});
+    [['main',sMain],['kid',sKid]].forEach(function(a){a[1].p.addEventListener('click',function(){var c=a[0];if(open[c]&&any(a[1].days))return;open[c]=!open[c];paint();});});
+    p2.addEventListener('click',function(){if(open.w2&&any(w2days))return;open.w2=!open.w2;paint();});
+    box.addEventListener('change',function(e){
+      var x=e.target;if(busy||!x||x.type!=='checkbox')return;msg.hidden=true;if(!x.checked)return;
+      if(x===w2full){clear(w2days);open.w2=false;}
+      else if(w2days.indexOf(x)>=0){clear([w2full]);open.w2=true;}
+      else if(camp){var s=S(camp),other=w1.filter(function(y){return y!==s.full&&s.days.indexOf(y)<0;});
+        clear(other);
+        if(x===s.full){clear(s.days);open[camp]=false;}else{clear([s.full]);open[camp]=true;}}
+      paint();
+    },true);
+    f.addEventListener('reset',function(){setTimeout(function(){camp=null;guess();paint();},0);});
+    guess();paint();
+    cid._gy3={all:all,msg:msg,box:box};
+    return true;
+  }
+  function active(f,n){var li=f.querySelector('#id_'+n);return li&&!li.classList.contains('gy-inactive')&&li.style.display!=='none';}
+  function check(e){
+    var f=document.getElementById('7741737');if(!f)return;
+    var t=e.type==='submit'?e.target:(e.target&&e.target.closest&&e.target.closest('#input_2,button[type="submit"],input[type="submit"]'));
+    if(!t||(e.type==='submit'&&t!==f)||(e.type!=='submit'&&!f.contains(t)))return;
+    for(var i=0;i<KIDS.length;i++){
+      var cid=f.querySelector('#cid_'+KIDS[i]),st=cid&&cid._gy3;
+      if(!st||!active(f,KIDS[i]))continue;
+      if(!st.all.some(function(x){return x.checked;})){e.preventDefault();e.stopImmediatePropagation();st.msg.hidden=false;st.box.scrollIntoView({block:'center'});return;}
+    }
+  }
+  function run(){
+    var f=document.getElementById('7741737');if(!f||f.tagName!=='FORM'||!f.querySelector('#gywinter'))return;
+    var ok=KIDS.map(function(n){return setup(f,n);});
+    if(ok.some(Boolean)&&!document.documentElement.dataset.gy3){document.documentElement.dataset.gy3='1';document.addEventListener('click',check,true);document.addEventListener('submit',check,true);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();setTimeout(run,400);},{once:true});
+  else{run();setTimeout(run,400);}
+})();
