@@ -13,7 +13,7 @@
   function css(){
     if(document.getElementById('gy3-css'))return;
     var s=el('style');s.id='gy3-css';
-    var P='form[id="7741737"]:has(#gywinter) .gy3';
+    var P='form[id="7741737"]:has(#gywinter) :is(#cid_5,#cid_28,#cid_33,#cid_38) .gy3';
     s.textContent=
       P+'{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:none!important}'+
       P+' .gy3-hold{display:none!important}'+
