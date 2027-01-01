@@ -21,6 +21,7 @@
       P+'{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:none!important}'+
       P+' .gy3-pick[hidden]{display:none!important}'+
       P+' .gy3-title{margin:8px 0 0;color:#81293e;font:600 17px/1.35 Georgia,serif}'+
+      P+' .gy3-title~.gy3-title{margin-top:18px;padding-top:20px;border-top:1px solid #dfd0c0}'+
       P+' .gy3-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'+
       P+' .gy3-camp{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;box-sizing:border-box;width:100%;margin:0;padding:10px 8px;border:1px solid #dfd0c0;border-radius:12px;background:#fffdf9;color:#173b45;font:650 15px/1.3 Arial,sans-serif;text-align:center;cursor:pointer}'+
       P+' .gy3-camp small{display:block;margin-top:3px;font:400 13px/1.3 Arial,sans-serif;color:#5b6b70}'+
